@@ -3740,6 +3740,23 @@ function evaluateCurrentAnswer() {
    NORMAL CHECK
    ========================================================= */
 
+function fillCorrectFMA(question) {
+    ["at", "roll", "pitch", "afds", "armedRoll", "armedPitch"].forEach(id => {
+        const field = document.getElementById(id);
+        const isArmedField = id === "armedRoll" || id === "armedPitch";
+        field.value = isArmedField && !includeArmedModes ? "" : question[id];
+        field.disabled = true;
+        clearSelectStyle(field);
+
+        if (isArmedField) {
+            updateArmedColor(field);
+        } else {
+            updateModeColor(field);
+        }
+    });
+}
+
+
 function showCorrectAnswer() {
     const showButton = document.getElementById("showAnswerButton");
 
@@ -3747,15 +3764,11 @@ function showCorrectAnswer() {
         return;
     }
 
-    ["at", "roll", "pitch", "afds", "armedRoll", "armedPitch"].forEach(id => {
-        const field = document.getElementById(id);
-        field.value = "";
-        field.disabled = true;
-        clearSelectStyle(field);
-    });
+    const question = activeQuestions[currentQuestion];
+    fillCorrectFMA(question);
 
     const feedback = document.getElementById("feedback");
-    feedback.innerHTML = correctAnswerHTML(activeQuestions[currentQuestion]);
+    feedback.innerHTML = correctAnswerHTML(question);
     feedback.className = "feedback wrong-text";
 
     showButton.style.display = "none";
@@ -3798,6 +3811,10 @@ function checkAnswer() {
     }
 
     else {
+
+        if (isPracticeMode()) {
+            fillCorrectFMA(result.question);
+        }
 
         feedback.innerHTML =
             correctAnswerHTML(
