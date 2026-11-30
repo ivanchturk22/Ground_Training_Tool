@@ -478,6 +478,15 @@ button {
     color: white;
 }
 
+#showAnswerButton {
+    display: none;
+    width: 320px;
+    max-width: 90%;
+    background: white;
+    color: #275aa5;
+    border: 1px solid #3877d6;
+}
+
 #nextButton {
     display: none;
     width: 320px;
@@ -803,6 +812,7 @@ button {
     }
 
     #checkButton,
+    #showAnswerButton,
     #nextButton,
     #finishLastQuizButton {
         width: 90%;
@@ -1330,6 +1340,15 @@ button {
             onclick="checkAnswer()">
 
             CHECK
+
+        </button>
+
+
+        <button
+            id="showAnswerButton"
+            onclick="showCorrectAnswer()">
+
+            SHOW CORRECT ANSWER
 
         </button>
 
@@ -3501,6 +3520,9 @@ function loadQuestion() {
         .getElementById("checkButton")
         .style.display =
         "inline-block";
+
+    document.getElementById("showAnswerButton").style.display =
+        isPracticeMode() ? "inline-block" : "none";
 }
 
 
@@ -3718,6 +3740,30 @@ function evaluateCurrentAnswer() {
    NORMAL CHECK
    ========================================================= */
 
+function showCorrectAnswer() {
+    const showButton = document.getElementById("showAnswerButton");
+
+    if (!isPracticeMode() || showButton.style.display !== "inline-block") {
+        return;
+    }
+
+    ["at", "roll", "pitch", "afds", "armedRoll", "armedPitch"].forEach(id => {
+        const field = document.getElementById(id);
+        field.value = "";
+        field.disabled = true;
+        clearSelectStyle(field);
+    });
+
+    const feedback = document.getElementById("feedback");
+    feedback.innerHTML = correctAnswerHTML(activeQuestions[currentQuestion]);
+    feedback.className = "feedback wrong-text";
+
+    showButton.style.display = "none";
+    document.getElementById("checkButton").style.display = "none";
+    document.getElementById("nextButton").style.display = "inline-block";
+}
+
+
 function checkAnswer() {
 
     const result =
@@ -3781,6 +3827,9 @@ function checkAnswer() {
         .getElementById("checkButton")
         .style.display =
         "none";
+
+
+    document.getElementById("showAnswerButton").style.display = "none";
 
 
     const isLastQuizQuestion =
