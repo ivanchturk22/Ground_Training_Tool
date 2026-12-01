@@ -331,6 +331,54 @@ h1 {
     outline: 2px solid #ffffff;
 }
 
+.armed-comment {
+    position: relative;
+    display: inline-block;
+    margin-inline-start: 4px;
+    vertical-align: middle;
+}
+
+.armed-comment[hidden] {
+    display: none;
+}
+
+.armed-comment summary {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    list-style: none;
+    border-radius: 50%;
+    background: #ffdb41;
+    color: #211900;
+    font: bold 15px Arial, sans-serif;
+    cursor: pointer;
+    text-shadow: none;
+}
+
+.armed-comment summary::-webkit-details-marker {
+    display: none;
+}
+
+.armed-comment p {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: calc(100% + 6px);
+    box-sizing: border-box;
+    width: min(280px, calc(100vw - 100px));
+    margin: 0;
+    padding: 10px 12px;
+    background: #fff7ce;
+    border: 1px solid #d9a824;
+    border-radius: 6px;
+    color: #241e10;
+    font: 14px/1.4 Arial, sans-serif;
+    letter-spacing: normal;
+    text-align: left;
+    text-shadow: none;
+}
+
 .armed-hidden {
     display: none !important;
 }
@@ -1269,7 +1317,13 @@ button {
                     id="armedPitchField"
                     class="armed-field pitch-armed armed-mode-ui">
 
-                    <div class="armed-label">ARMED PITCH</div>
+                    <div class="armed-label">
+                        ARMED PITCH
+                        <details class="armed-comment" id="armedPitchComment" hidden>
+                            <summary aria-label="Explain armed pitch mode">i</summary>
+                            <p id="armedPitchCommentText"></p>
+                        </details>
+                    </div>
 
                     <select
                         id="armedPitch"
@@ -1553,6 +1607,9 @@ const stageOrder = [
 /* =========================================================
    MASTER QUESTION BANK
    ========================================================= */
+
+const armedVSComment =
+    "In ALT HOLD, changing the MCP altitude automatically arms V/S. You can engage it by turning the V/S selector without pressing the V/S button.";
 
 const questionBank = [
 
@@ -1851,6 +1908,7 @@ const questionBank = [
     pitch: "ALT HOLD",
     armedRoll: "",
     armedPitch: "V/S",
+    armedPitchComment: armedVSComment,
     afds: "CMD"
 },
 
@@ -1866,6 +1924,7 @@ const questionBank = [
     pitch: "ALT HOLD",
     armedRoll: "",
     armedPitch: "V/S",
+    armedPitchComment: armedVSComment,
     afds: "CMD"
 },
 
@@ -3333,7 +3392,17 @@ function clearSelectStyle(element) {
    LOAD QUESTION
    ========================================================= */
 
+function updateArmedPitchComment(question) {
+    const comment = document.getElementById("armedPitchComment");
+    const text = isPracticeMode() && includeArmedModes ? question?.armedPitchComment : "";
+    comment.open = false;
+    comment.hidden = !text;
+    document.getElementById("armedPitchCommentText").textContent = text || "";
+}
+
+
 function loadQuestion(questionIndex = currentQuestion) {
+    updateArmedPitchComment();
 
     const q =
         activeQuestions[
@@ -3803,6 +3872,7 @@ function showCorrectAnswer() {
 
     const question = activeQuestions[currentQuestion];
     fillCorrectFMA(question);
+    updateArmedPitchComment(question);
 
     const feedback = document.getElementById("feedback");
     feedback.innerHTML = correctAnswerHTML(question);
@@ -3838,6 +3908,7 @@ function checkAnswer() {
         result.correct
     ) {
 
+        updateArmedPitchComment(result.question);
         feedback.textContent =
             "Correct";
 
