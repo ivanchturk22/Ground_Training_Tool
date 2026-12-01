@@ -1385,7 +1385,13 @@ button {
          EXIT / BACK
          ================================================= -->
 
-    <div class="exit-row">
+    <div class="button-row" id="quizReviewControls" style="display:none;">
+        <button id="previousReviewButton" onclick="showQuizAnswer(reviewIndex - 1)">PREVIOUS</button>
+        <button id="nextReviewButton" onclick="showQuizAnswer(reviewIndex + 1)">NEXT</button>
+        <button onclick="closeQuizReview()">BACK TO RESULTS</button>
+    </div>
+
+    <div class="exit-row" id="sessionExitControls">
 
         <button
             id="practiceBackButton"
@@ -1443,6 +1449,15 @@ button {
 
 
     <div class="button-row">
+
+        <button
+            id="reviewAnswersButton"
+            onclick="showQuizAnswer(0)"
+            style="display:none;">
+
+            REVIEW ANSWERS
+
+        </button>
 
         <button
             id="restartButton"
@@ -2341,6 +2356,8 @@ let selectedStage = null;
 let activeQuestions = [];
 
 let currentQuestion = 0;
+let quizAnswers = [];
+let reviewIndex = 0;
 
 let score = 0;
 
@@ -3147,6 +3164,9 @@ function startSingleStage(stage) {
    ========================================================= */
 
 function startSession() {
+    quizAnswers = [];
+    document.getElementById("quizReviewControls").style.display = "none";
+    document.getElementById("sessionExitControls").style.display = "";
 
     currentQuestion =
         0;
@@ -3271,11 +3291,11 @@ function clearSelectStyle(element) {
    LOAD QUESTION
    ========================================================= */
 
-function loadQuestion() {
+function loadQuestion(questionIndex = currentQuestion) {
 
     const q =
         activeQuestions[
-            currentQuestion
+            questionIndex
         ];
 
 
@@ -3344,7 +3364,7 @@ function loadQuestion() {
     document
         .getElementById("questionCounter")
         .textContent =
-        `Question ${currentQuestion + 1} / ${activeQuestions.length}`;
+        `Question ${questionIndex + 1} / ${activeQuestions.length}`;
 
 
 
@@ -3854,6 +3874,17 @@ function checkAnswer() {
         isPracticeMode() && !result.correct ? "inline-block" : "none";
 
 
+    if (currentMode === "quiz") {
+        quizAnswers.push({
+            questionIndex: currentQuestion,
+            correct: result.correct,
+            fields: ["at", "roll", "pitch", "afds", "armedRoll", "armedPitch"].map(id => {
+                const field = document.getElementById(id);
+                return { id, value: field.value, className: field.className };
+            })
+        });
+    }
+
     const isLastQuizQuestion =
         currentMode === "quiz" &&
         currentQuestion ===
@@ -4027,7 +4058,53 @@ function exitQuizConfirmed() {
    FINISH SESSION
    ========================================================= */
 
+function showQuizAnswer(index) {
+    const answer = quizAnswers[index];
+
+    if (currentMode !== "quiz" || !answer) {
+        return;
+    }
+
+    reviewIndex = index;
+    loadQuestion(answer.questionIndex);
+
+    for (const saved of answer.fields) {
+        const field = document.getElementById(saved.id);
+        field.value = saved.value;
+        field.className = saved.className;
+        field.disabled = true;
+    }
+
+    const feedback = document.getElementById("feedback");
+
+    if (answer.correct) {
+        feedback.textContent = "Correct";
+        feedback.className = "feedback correct-text";
+    } else {
+        feedback.innerHTML = correctAnswerHTML(activeQuestions[answer.questionIndex]);
+        feedback.className = "feedback wrong-text";
+    }
+
+    document.getElementById("checkButton").style.display = "none";
+    document.getElementById("quizTimer").style.display = "none";
+    document.getElementById("sessionExitControls").style.display = "none";
+    document.getElementById("previousReviewButton").disabled = index === 0;
+    document.getElementById("nextReviewButton").disabled = index === quizAnswers.length - 1;
+    document.getElementById("quizReviewControls").style.display = "block";
+    document.getElementById("resultsArea").style.display = "none";
+    document.getElementById("quizArea").style.display = "block";
+}
+
+
+function closeQuizReview() {
+    document.getElementById("quizArea").style.display = "none";
+    document.getElementById("resultsArea").style.display = "block";
+}
+
+
 function finishSession() {
+    document.getElementById("reviewAnswersButton").style.display =
+        currentMode === "quiz" && quizAnswers.length > 0 ? "inline-block" : "none";
 
 
     /* =====================
