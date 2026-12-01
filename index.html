@@ -1291,7 +1291,13 @@ button {
                     id="armedRollField"
                     class="armed-field roll-armed armed-mode-ui">
 
-                    <div class="armed-label">ARMED ROLL</div>
+                    <div class="armed-label">
+                        ARMED ROLL
+                        <details class="armed-comment" id="armedRollComment" hidden>
+                            <summary aria-label="Explain armed roll mode">i</summary>
+                            <p id="armedRollCommentText"></p>
+                        </details>
+                    </div>
 
                     <select
                         id="armedRoll"
@@ -1610,6 +1616,9 @@ const stageOrder = [
 
 const armedVSComment =
     "In ALT HOLD, changing the MCP altitude automatically arms V/S. You can engage it by turning the V/S selector without pressing the V/S button.";
+
+const armedLnavVorLocComment =
+    "You’ll see “LNAV VOR/LOC” in Armed Roll when VOR/LOC is armed for the approach and LNAV is armed for the missed approach.";
 
 const questionBank = [
 
@@ -2244,6 +2253,7 @@ const questionBank = [
     roll: "HDG SEL",
     pitch: "ALT HOLD",
     armedRoll: "LNAV VOR/LOC",
+    armedRollComment: armedLnavVorLocComment,
     armedPitch: "",
     afds: "CMD"
 },
@@ -2272,6 +2282,7 @@ const questionBank = [
     roll: "LNAV",
     pitch: "VNAV PTH",
     armedRoll: "LNAV VOR/LOC",
+    armedRollComment: armedLnavVorLocComment,
     armedPitch: "G/S",
     afds: "CMD"
 },
@@ -3392,17 +3403,21 @@ function clearSelectStyle(element) {
    LOAD QUESTION
    ========================================================= */
 
-function updateArmedPitchComment(question) {
-    const comment = document.getElementById("armedPitchComment");
-    const text = isPracticeMode() && includeArmedModes ? question?.armedPitchComment : "";
-    comment.open = false;
-    comment.hidden = !text;
-    document.getElementById("armedPitchCommentText").textContent = text || "";
+function updateArmedModeComments(question) {
+    const canShowComments = isPracticeMode() && includeArmedModes;
+
+    for (const id of ["armedRollComment", "armedPitchComment"]) {
+        const comment = document.getElementById(id);
+        const text = canShowComments ? question?.[id] : "";
+        comment.open = false;
+        comment.hidden = !text;
+        document.getElementById(id + "Text").textContent = text || "";
+    }
 }
 
 
 function loadQuestion(questionIndex = currentQuestion) {
-    updateArmedPitchComment();
+    updateArmedModeComments();
 
     const q =
         activeQuestions[
@@ -3872,7 +3887,7 @@ function showCorrectAnswer() {
 
     const question = activeQuestions[currentQuestion];
     fillCorrectFMA(question);
-    updateArmedPitchComment(question);
+    updateArmedModeComments(question);
 
     const feedback = document.getElementById("feedback");
     feedback.innerHTML = correctAnswerHTML(question);
@@ -3908,7 +3923,7 @@ function checkAnswer() {
         result.correct
     ) {
 
-        updateArmedPitchComment(result.question);
+        updateArmedModeComments(result.question);
         feedback.textContent =
             "Correct";
 
