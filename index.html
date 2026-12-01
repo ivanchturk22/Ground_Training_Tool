@@ -1173,6 +1173,7 @@ button {
                     id="at"
                     onchange="updateModeColor(this)">
 
+                    <option value="?" disabled selected>?</option>
                     <option value="">---</option>
                     <option>N1</option>
                     <option>MCP SPD</option>
@@ -1192,6 +1193,7 @@ button {
                     id="roll"
                     onchange="updateModeColor(this)">
 
+                    <option value="?" disabled selected>?</option>
                     <option value="">---</option>
                     <option>HDG SEL</option>
                     <option>LNAV</option>
@@ -1210,6 +1212,7 @@ button {
                     id="pitch"
                     onchange="updateModeColor(this)">
 
+                    <option value="?" disabled selected>?</option>
                     <option value="">---</option>
                     <option>MCP SPD</option>
                     <option>V/S</option>
@@ -1247,6 +1250,7 @@ button {
                         class="armed-select"
                         onchange="updateArmedColor(this)">
 
+                        <option value="?" disabled selected>?</option>
                         <option value="">---</option>
                         <option>LNAV</option>
                         <option>VOR/LOC</option>
@@ -1272,6 +1276,7 @@ button {
                         class="armed-select"
                         onchange="updateArmedColor(this)">
 
+                        <option value="?" disabled selected>?</option>
                         <option value="">---</option>
                         <option>VNAV</option>
                         <option>G/S</option>
@@ -1295,6 +1300,7 @@ button {
                     id="afds"
                     onchange="updateModeColor(this)">
 
+                    <option value="?" disabled selected>?</option>
                     <option value="">---</option>
                     <option>FD</option>
                     <option>CMD</option>
@@ -2571,7 +2577,7 @@ function updateModeColor(element) {
 
 
     if (
-        element.value === ""
+        element.value === "" || element.value === "?"
     ) {
 
         return;
@@ -2596,7 +2602,7 @@ function updateArmedColor(element) {
 
 
     if (
-        element.value === ""
+        element.value === "" || element.value === "?"
     ) {
 
         return;
@@ -3466,7 +3472,7 @@ function loadQuestion(questionIndex = currentQuestion) {
 
 
             element.value =
-                "";
+                "?";
 
 
             element.disabled =
@@ -3558,50 +3564,18 @@ function loadQuestion(questionIndex = currentQuestion) {
    VALIDATE REQUIRED FIELDS
    ========================================================= */
 
-function requiredFieldsSelected(q) {
+function requiredFieldsSelected() {
+    const fields = ["at", "roll", "pitch", "afds"];
 
-    const at =
-        document.getElementById("at");
-
-    const roll =
-        document.getElementById("roll");
-
-    const pitch =
-        document.getElementById("pitch");
-
-    const armedRoll =
-        document.getElementById("armedRoll");
-
-    const armedPitch =
-        document.getElementById("armedPitch");
-
-    const afds =
-        document.getElementById("afds");
-
-
-    if (
-        (q.at !== "" && !at.value) ||
-        (q.roll !== "" && !roll.value) ||
-        (q.pitch !== "" && !pitch.value) ||
-        (q.afds !== "" && !afds.value) ||
-        (
-            includeArmedModes &&
-            (
-                (q.armedRoll !== "" && !armedRoll.value) ||
-                (q.armedPitch !== "" && !armedPitch.value)
-            )
-        )
-    ) {
-
-        document
-            .getElementById("feedback")
-            .textContent =
-            "Select all required FMA modes.";
-
-
-        return false;
+    if (includeArmedModes) {
+        fields.push("armedRoll", "armedPitch");
     }
 
+    if (fields.some(id => document.getElementById(id).value === "?")) {
+        document.getElementById("feedback").textContent =
+            "Select an answer in every visible FMA field.";
+        return false;
+    }
 
     return true;
 }
@@ -3620,7 +3594,7 @@ function evaluateCurrentAnswer() {
 
 
     if (
-        !requiredFieldsSelected(q)
+        !requiredFieldsSelected()
     ) {
 
         return null;
