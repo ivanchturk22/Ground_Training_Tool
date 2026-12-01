@@ -1841,6 +1841,36 @@ const questionBank = [
 
 {
     stage: "LEVEL / CAPTURE",
+    armedModesOnly: true,
+    vertical: "Maintaining altitude in ALT HOLD. A higher altitude has just been selected on the MCP.",
+    horizontal: "LNAV engaged",
+    armedCondition: "Determine from the scenario",
+    afdsCondition: "One AP engaged",
+    at: "MCP SPD",
+    roll: "LNAV",
+    pitch: "ALT HOLD",
+    armedRoll: "",
+    armedPitch: "V/S",
+    afds: "CMD"
+},
+
+{
+    stage: "LEVEL / CAPTURE",
+    armedModesOnly: true,
+    vertical: "Maintaining altitude in ALT HOLD. A lower altitude has just been selected on the MCP.",
+    horizontal: "HDG SEL engaged",
+    armedCondition: "Determine from the scenario",
+    afdsCondition: "One AP engaged",
+    at: "MCP SPD",
+    roll: "HDG SEL",
+    pitch: "ALT HOLD",
+    armedRoll: "",
+    armedPitch: "V/S",
+    afds: "CMD"
+},
+
+{
+    stage: "LEVEL / CAPTURE",
     vertical: "VNAV — established at FMC cruise altitude",
     horizontal: "LNAV",
     armedCondition: "NONE",
@@ -2980,6 +3010,11 @@ function showStageMenu() {
    QUIZ
    ========================================================= */
 
+function eligibleQuestions() {
+    return questionBank.filter(question => includeArmedModes || !question.armedModesOnly);
+}
+
+
 function generateQuizQuestions() {
 
     let selectedQuestions = [];
@@ -2989,7 +3024,7 @@ function generateQuizQuestions() {
     stageOrder.forEach(stage => {
 
         const stageQuestions =
-            questionBank.filter(
+            eligibleQuestions().filter(
                 question =>
                     question.stage === stage
             );
@@ -3020,7 +3055,7 @@ function generateQuizQuestions() {
             );
 
         const availableQuestions =
-            questionBank.filter(
+            eligibleQuestions().filter(
                 question =>
                     question.stage === stage &&
                     !alreadySelected.includes(question)
@@ -3085,7 +3120,7 @@ function startRandomPractice() {
 
     activeQuestions =
         shuffle(
-            questionBank
+            eligibleQuestions()
         );
 
 
@@ -3119,7 +3154,7 @@ function startStagePractice() {
         stage => {
 
             const stageQuestions =
-                questionBank.filter(
+                eligibleQuestions().filter(
                     question =>
                     question.stage === stage
                 );
@@ -3155,7 +3190,7 @@ function startSingleStage(stage) {
 
 
     activeQuestions =
-        questionBank.filter(
+        eligibleQuestions().filter(
             question =>
             question.stage === stage
         );
