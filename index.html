@@ -360,7 +360,8 @@ h1 {
     display: none;
 }
 
-.armed-comment p {
+.armed-comment p,
+.armed-comment-mobile {
     position: absolute;
     z-index: 2;
     right: 0;
@@ -377,6 +378,10 @@ h1 {
     letter-spacing: normal;
     text-align: left;
     text-shadow: none;
+}
+
+.armed-comment-mobile {
+    display: none;
 }
 
 .armed-hidden {
@@ -838,6 +843,25 @@ button {
 
     .armed-label {
         font-size: 9px;
+    }
+
+    .armed-comment p {
+        display: none;
+    }
+
+    .fma:has(#armedRollComment[open]:not([hidden])) #armedRollCommentMobile,
+    .fma:has(#armedPitchComment[open]:not([hidden])) #armedPitchCommentMobile {
+        display: block;
+        position: static;
+        grid-column: 1 / -1;
+        width: 100%;
+        margin-top: 4px;
+        overflow-wrap: anywhere;
+    }
+
+    .fma:has(.armed-comment[open]:not([hidden])) .afds-label,
+    .fma:has(.armed-comment[open]:not([hidden])) #afds {
+        grid-row: auto;
     }
 
     .fma-labels {
@@ -1349,6 +1373,9 @@ button {
                 </div>
 
 
+
+                <p class="armed-comment-mobile" id="armedRollCommentMobile"></p>
+                <p class="armed-comment-mobile" id="armedPitchCommentMobile"></p>
 
                 <!-- AFDS -->
 
@@ -3412,6 +3439,7 @@ function updateArmedModeComments(question) {
         comment.open = false;
         comment.hidden = !text;
         document.getElementById(id + "Text").textContent = text || "";
+        document.getElementById(id + "Mobile").textContent = text || "";
     }
 }
 
