@@ -3820,13 +3820,10 @@ function checkAnswer() {
     else {
 
         if (isPracticeMode()) {
-            fillCorrectFMA(result.question);
+            feedback.textContent = "Incorrect";
+        } else {
+            feedback.innerHTML = correctAnswerHTML(result.question);
         }
-
-        feedback.innerHTML =
-            correctAnswerHTML(
-                result.question
-            );
 
 
         feedback.className =
@@ -3853,7 +3850,8 @@ function checkAnswer() {
         "none";
 
 
-    document.getElementById("showAnswerButton").style.display = "none";
+    document.getElementById("showAnswerButton").style.display =
+        isPracticeMode() && !result.correct ? "inline-block" : "none";
 
 
     const isLastQuizQuestion =
