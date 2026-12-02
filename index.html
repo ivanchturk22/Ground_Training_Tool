@@ -2957,7 +2957,21 @@ function answerModeHTML(mode) {
    CORRECT ANSWER HTML
    ========================================================= */
 
-function correctAnswerHTML(q) {
+function correctAnswerHTML(q, submittedAnswers) {
+    function renderAnswer(field, armed = false) {
+        if (submittedAnswers) {
+            const value = submittedAnswers[field];
+            const color = value === q[field] ? "correct-text" : "wrong-text";
+            return `<span class="${color}">${value || "---"}</span>`;
+        }
+
+        if (armed) {
+            return `<span class="armed-answer-white">${q[field] || "---"}</span>`;
+        }
+
+        return answerModeHTML(q[field]);
+    }
+
 
     const armedRows =
         includeArmedModes
@@ -2977,15 +2991,11 @@ function correctAnswerHTML(q) {
         <div></div>
 
         <div class="correct-answer-armed-mode">
-            <span class="armed-answer-white">
-                ${q.armedRoll || "---"}
-            </span>
+            ${renderAnswer("armedRoll", true)}
         </div>
 
         <div class="correct-answer-armed-mode">
-            <span class="armed-answer-white">
-                ${q.armedPitch || "---"}
-            </span>
+            ${renderAnswer("armedPitch", true)}
         </div>
         `
         : "";
@@ -2993,7 +3003,7 @@ function correctAnswerHTML(q) {
 
     return `
 
-    Correct FMA:
+    ${submittedAnswers ? "Your answers" : "Correct FMA:"}
 
     <div class="correct-answer-grid">
 
@@ -3011,15 +3021,15 @@ function correctAnswerHTML(q) {
 
 
         <div class="correct-answer-mode">
-            ${answerModeHTML(q.at)}
+            ${renderAnswer("at")}
         </div>
 
         <div class="correct-answer-mode">
-            ${answerModeHTML(q.roll)}
+            ${renderAnswer("roll")}
         </div>
 
         <div class="correct-answer-mode">
-            ${answerModeHTML(q.pitch)}
+            ${renderAnswer("pitch")}
         </div>
 
         ${armedRows}
@@ -3029,7 +3039,7 @@ function correctAnswerHTML(q) {
         </div>
 
         <div class="correct-answer-afds">
-            ${answerModeHTML(q.afds)}
+            ${renderAnswer("afds")}
         </div>
 
     </div>
@@ -4065,12 +4075,20 @@ function showCorrectAnswer() {
     }
 
     const question = activeQuestions[currentQuestion];
+    const fields = ["at", "roll", "pitch", "afds"];
+    if (includeArmedModes) {
+        fields.push("armedRoll", "armedPitch");
+    }
+    const submittedAnswers = Object.fromEntries(
+        fields.map(field => [field, document.getElementById(field).value])
+    );
+
     fillCorrectFMA(question);
     updateFmaComments(question);
 
     const feedback = document.getElementById("feedback");
-    feedback.innerHTML = correctAnswerHTML(question);
-    feedback.className = "feedback wrong-text";
+    feedback.innerHTML = correctAnswerHTML(question, submittedAnswers);
+    feedback.className = "feedback";
 
     showButton.style.display = "none";
     document.getElementById("checkButton").style.display = "none";
