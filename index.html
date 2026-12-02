@@ -360,33 +360,33 @@ h1 {
     display: none;
 }
 
-.fma-comment p,
-.fma-comment-mobile {
-    position: absolute;
-    z-index: 2;
-    right: 0;
-    bottom: calc(100% + 6px);
+.fma-comment-text {
+    display: none;
+    grid-column: 1 / -1;
     box-sizing: border-box;
-    width: min(280px, calc(100vw - 100px));
-    margin: 0;
+    margin: 4px 0 0;
     padding: 10px 12px;
     background: #fff7ce;
     border: 1px solid #d9a824;
     border-radius: 6px;
     color: #241e10;
     font: 14px/1.4 Arial, sans-serif;
-    letter-spacing: normal;
     text-align: left;
-    text-shadow: none;
+    overflow-wrap: anywhere;
 }
 
-.fma-comment-mobile {
-    display: none;
+.pfd-sky:has(#atComment[open]:not([hidden])) #atCommentText,
+.pfd-sky:has(#rollComment[open]:not([hidden])) #rollCommentText,
+.pfd-sky:has(#pitchComment[open]:not([hidden])) #pitchCommentText,
+.pfd-sky:has(#armedRollComment[open]:not([hidden])) #armedRollCommentText,
+.pfd-sky:has(#armedPitchComment[open]:not([hidden])) #armedPitchCommentText,
+.pfd-sky:has(#afdsComment[open]:not([hidden])) #afdsCommentText {
+    display: block;
 }
 
-#atComment p {
-    left: 0;
-    right: auto;
+.pfd-sky:has(.fma-comment[open]:not([hidden])) .afds-label,
+.pfd-sky:has(.fma-comment[open]:not([hidden])) #afds {
+    grid-row: auto;
 }
 
 .armed-hidden {
@@ -850,29 +850,6 @@ button {
         font-size: 9px;
     }
 
-    .fma-comment p {
-        display: none;
-    }
-
-    .pfd-sky:has(#atComment[open]:not([hidden])) #atCommentMobile,
-    .pfd-sky:has(#rollComment[open]:not([hidden])) #rollCommentMobile,
-    .pfd-sky:has(#pitchComment[open]:not([hidden])) #pitchCommentMobile,
-    .pfd-sky:has(#armedRollComment[open]:not([hidden])) #armedRollCommentMobile,
-    .pfd-sky:has(#armedPitchComment[open]:not([hidden])) #armedPitchCommentMobile,
-    .pfd-sky:has(#afdsComment[open]:not([hidden])) #afdsCommentMobile {
-        display: block;
-        position: static;
-        grid-column: 1 / -1;
-        width: 100%;
-        margin-top: 4px;
-        overflow-wrap: anywhere;
-    }
-
-    .pfd-sky:has(.fma-comment[open]:not([hidden])) .afds-label,
-    .pfd-sky:has(.fma-comment[open]:not([hidden])) #afds {
-        grid-row: auto;
-    }
-
     .fma-labels {
         font-size: 11px;
     }
@@ -1236,19 +1213,16 @@ button {
 
             <div class="fma-labels">
 
-                <div>AUTOTHROTTLE <details class="fma-comment" id="atComment" hidden>
-                    <summary aria-label="Explain autothrottle" aria-controls="atCommentText atCommentMobile">i</summary>
-                    <p id="atCommentText"></p>
+                <div>AUTOTHROTTLE <details class="fma-comment" name="fma-explanation" id="atComment" hidden>
+                    <summary aria-label="Explain autothrottle" aria-controls="atCommentText">i</summary>
                 </details></div>
 
-                <div>ROLL <details class="fma-comment" id="rollComment" hidden>
-                    <summary aria-label="Explain active roll" aria-controls="rollCommentText rollCommentMobile">i</summary>
-                    <p id="rollCommentText"></p>
+                <div>ROLL <details class="fma-comment" name="fma-explanation" id="rollComment" hidden>
+                    <summary aria-label="Explain active roll" aria-controls="rollCommentText">i</summary>
                 </details></div>
 
-                <div>PITCH <details class="fma-comment" id="pitchComment" hidden>
-                    <summary aria-label="Explain active pitch" aria-controls="pitchCommentText pitchCommentMobile">i</summary>
-                    <p id="pitchCommentText"></p>
+                <div>PITCH <details class="fma-comment" name="fma-explanation" id="pitchComment" hidden>
+                    <summary aria-label="Explain active pitch" aria-controls="pitchCommentText">i</summary>
                 </details></div>
 
             </div>
@@ -1321,9 +1295,9 @@ button {
 
 
 
-                <p class="fma-comment-mobile" id="atCommentMobile"></p>
-                <p class="fma-comment-mobile" id="rollCommentMobile"></p>
-                <p class="fma-comment-mobile" id="pitchCommentMobile"></p>
+                <p class="fma-comment-text" id="atCommentText"></p>
+                <p class="fma-comment-text" id="rollCommentText"></p>
+                <p class="fma-comment-text" id="pitchCommentText"></p>
 
                 <!-- ARMED MODES -->
 
@@ -1339,9 +1313,8 @@ button {
 
                     <div class="armed-label">
                         ARMED ROLL
-                        <details class="fma-comment" id="armedRollComment" hidden>
-                            <summary aria-label="Explain armed roll" aria-controls="armedRollCommentText armedRollCommentMobile">i</summary>
-                            <p id="armedRollCommentText"></p>
+                        <details class="fma-comment" name="fma-explanation" id="armedRollComment" hidden>
+                            <summary aria-label="Explain armed roll" aria-controls="armedRollCommentText">i</summary>
                         </details>
                     </div>
 
@@ -1371,9 +1344,8 @@ button {
 
                     <div class="armed-label">
                         ARMED PITCH
-                        <details class="fma-comment" id="armedPitchComment" hidden>
-                            <summary aria-label="Explain armed pitch" aria-controls="armedPitchCommentText armedPitchCommentMobile">i</summary>
-                            <p id="armedPitchCommentText"></p>
+                        <details class="fma-comment" name="fma-explanation" id="armedPitchComment" hidden>
+                            <summary aria-label="Explain armed pitch" aria-controls="armedPitchCommentText">i</summary>
                         </details>
                     </div>
 
@@ -1396,15 +1368,14 @@ button {
 
 
 
-                <p class="fma-comment-mobile" id="armedRollCommentMobile"></p>
-                <p class="fma-comment-mobile" id="armedPitchCommentMobile"></p>
+                <p class="fma-comment-text" id="armedRollCommentText"></p>
+                <p class="fma-comment-text" id="armedPitchCommentText"></p>
 
                 <!-- AFDS -->
 
                 <div class="afds-label">
-                    AFDS <details class="fma-comment" id="afdsComment" hidden>
-                    <summary aria-label="Explain AFDS" aria-controls="afdsCommentText afdsCommentMobile">i</summary>
-                    <p id="afdsCommentText"></p>
+                    AFDS <details class="fma-comment" name="fma-explanation" id="afdsComment" hidden>
+                    <summary aria-label="Explain AFDS" aria-controls="afdsCommentText">i</summary>
                 </details>
                 </div>
 
@@ -1422,7 +1393,7 @@ button {
 
                 </select>
 
-                <p class="fma-comment-mobile" id="afdsCommentMobile"></p>
+                <p class="fma-comment-text" id="afdsCommentText"></p>
 
 
             </div>
@@ -3611,7 +3582,6 @@ function updateFmaComments(question) {
         comment.open = false;
         comment.hidden = !text;
         document.getElementById(id + "Text").textContent = text || "";
-        document.getElementById(id + "Mobile").textContent = text || "";
     }
 }
 
