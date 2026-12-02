@@ -514,6 +514,10 @@ h1 {
     background: #772727 !important;
 }
 
+.fma select.revealed-mistake {
+    box-shadow: inset 0 0 0 2px #ff5555;
+}
+
 
 /* =========================
    BUTTONS
@@ -3570,6 +3574,7 @@ function clearSelectStyle(element) {
     element.classList.remove(
         "correct",
         "wrong",
+        "revealed-mistake",
         "mode-green",
         "mode-white",
         "mode-amber"
@@ -4044,9 +4049,11 @@ function fillCorrectFMA(question) {
     ["at", "roll", "pitch", "afds", "armedRoll", "armedPitch"].forEach(id => {
         const field = document.getElementById(id);
         const isArmedField = id === "armedRoll" || id === "armedPitch";
+        const wasWrong = field.classList.contains("wrong");
         field.value = isArmedField && !includeArmedModes ? "" : question[id];
         field.disabled = true;
-        clearSelectStyle(field);
+        field.classList.remove("wrong");
+        field.classList.toggle("revealed-mistake", wasWrong);
 
         if (isArmedField) {
             updateArmedColor(field);
