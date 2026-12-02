@@ -294,6 +294,8 @@ h1 {
 
 .armed-placeholder {
     grid-column: 1;
+    text-align: center;
+    padding-top: 5px;
 }
 
 .armed-field {
@@ -378,6 +380,7 @@ h1 {
 .pfd-sky:has(#atComment[open]:not([hidden])) #atCommentText,
 .pfd-sky:has(#rollComment[open]:not([hidden])) #rollCommentText,
 .pfd-sky:has(#pitchComment[open]:not([hidden])) #pitchCommentText,
+.pfd-sky:has(#armedTakeoffComment[open]:not([hidden])) #armedTakeoffCommentText,
 .pfd-sky:has(#armedRollComment[open]:not([hidden])) #armedRollCommentText,
 .pfd-sky:has(#armedPitchComment[open]:not([hidden])) #armedPitchCommentText,
 .pfd-sky:has(#afdsComment[open]:not([hidden])) #afdsCommentText {
@@ -1304,6 +1307,9 @@ button {
                 <div
                     id="armedPlaceholder"
                     class="armed-placeholder armed-mode-ui">
+                    <details class="fma-comment" name="fma-explanation" id="armedTakeoffComment" hidden>
+                        <summary aria-label="Explain LNAV and VNAV engagement after takeoff" aria-controls="armedTakeoffCommentText">i</summary>
+                    </details>
                 </div>
 
 
@@ -1368,6 +1374,7 @@ button {
 
 
 
+                <p class="fma-comment-text" id="armedTakeoffCommentText"></p>
                 <p class="fma-comment-text" id="armedRollCommentText"></p>
                 <p class="fma-comment-text" id="armedPitchCommentText"></p>
 
@@ -1730,7 +1737,7 @@ const questionBank = [
     horizontal: "Wings level option",
     armedCondition: "LNAV and VNAV armed",
     afdsCondition: "Manual flight with FD",
-    pitchComment: lnavVnavComment,
+    armedTakeoffComment: lnavVnavComment,
     rollComment: takeoffRollComment,
     at: "N1",
     roll: "",
@@ -1746,7 +1753,7 @@ const questionBank = [
     horizontal: "HDG SEL option",
     armedCondition: "VNAV armed",
     afdsCondition: "Manual flight with FD",
-    pitchComment: lnavVnavComment,
+    armedTakeoffComment: lnavVnavComment,
     rollComment: takeoffRollComment,
     at: "N1",
     roll: "HDG SEL",
@@ -1762,7 +1769,7 @@ const questionBank = [
     horizontal: "Wings level option",
     armedCondition: "LNAV and VNAV armed",
     afdsCondition: "Manual flight with FD",
-    pitchComment: lnavVnavComment,
+    armedTakeoffComment: lnavVnavComment,
     atComment: throttleHoldComment,
     rollComment: takeoffRollComment,
     at: "THR HLD",
@@ -1779,7 +1786,7 @@ const questionBank = [
     horizontal: "HDG SEL option",
     armedCondition: "VNAV armed",
     afdsCondition: "Manual flight with FD",
-    pitchComment: lnavVnavComment,
+    armedTakeoffComment: lnavVnavComment,
     atComment: throttleHoldComment,
     rollComment: takeoffRollComment,
     at: "THR HLD",
@@ -1796,7 +1803,7 @@ const questionBank = [
     horizontal: "Wings level option",
     armedCondition: "LNAV and VNAV armed",
     afdsCondition: "Manual flight with FD",
-    pitchComment: lnavVnavComment,
+    armedTakeoffComment: lnavVnavComment,
     atComment: throttleHoldComment,
     rollComment: takeoffRollComment,
     at: "THR HLD",
@@ -1813,7 +1820,7 @@ const questionBank = [
     horizontal: "HDG SEL option",
     armedCondition: "VNAV armed",
     afdsCondition: "Manual flight with FD",
-    pitchComment: lnavVnavComment,
+    armedTakeoffComment: lnavVnavComment,
     atComment: throttleHoldComment,
     rollComment: takeoffRollComment,
     at: "THR HLD",
@@ -1830,7 +1837,7 @@ const questionBank = [
     horizontal: "LNAV engaged",
     armedCondition: "VNAV armed",
     afdsCondition: "Manual flight with FD",
-    rollComment: lnavVnavComment,
+    armedTakeoffComment: lnavVnavComment,
     atComment: throttleHoldComment,
     at: "THR HLD",
     roll: "LNAV",
@@ -1846,7 +1853,7 @@ const questionBank = [
     horizontal: "LNAV engaged",
     armedCondition: "VNAV armed",
     afdsCondition: "Manual flight with FD",
-    rollComment: lnavVnavComment,
+    armedTakeoffComment: lnavVnavComment,
     atComment: throttleHoldComment,
     at: "ARM",
     roll: "LNAV",
@@ -1862,7 +1869,7 @@ const questionBank = [
     horizontal: "LNAV engaged",
     armedCondition: "VNAV armed",
     afdsCondition: "Manual flight with FD",
-    rollComment: lnavVnavComment,
+    armedTakeoffComment: lnavVnavComment,
     atComment: climbThrustComment,
     at: "N1",
     roll: "LNAV",
@@ -1878,7 +1885,7 @@ const questionBank = [
     horizontal: "LNAV engaged",
     armedCondition: "NONE",
     afdsCondition: "One AP engaged",
-    rollComment: lnavVnavComment,
+    armedTakeoffComment: lnavVnavComment,
     atComment: climbThrustComment,
     pitchComment: vnavClimbComment,
     at: "N1",
@@ -3574,7 +3581,7 @@ function clearSelectStyle(element) {
    ========================================================= */
 
 function updateFmaComments(question) {
-    for (const field of ["at", "roll", "pitch", "armedRoll", "armedPitch", "afds"]) {
+    for (const field of ["at", "roll", "pitch", "armedTakeoff", "armedRoll", "armedPitch", "afds"]) {
         const id = field + "Comment";
         const comment = document.getElementById(id);
         const canShowComment = isPracticeMode() && (includeArmedModes || !field.startsWith("armed"));
