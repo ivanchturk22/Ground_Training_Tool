@@ -331,18 +331,18 @@ h1 {
     outline: 2px solid #ffffff;
 }
 
-.armed-comment {
+.fma-comment {
     position: relative;
     display: inline-block;
     margin-inline-start: 4px;
     vertical-align: middle;
 }
 
-.armed-comment[hidden] {
+.fma-comment[hidden] {
     display: none;
 }
 
-.armed-comment summary {
+.fma-comment summary {
     display: grid;
     place-items: center;
     width: 22px;
@@ -356,12 +356,12 @@ h1 {
     text-shadow: none;
 }
 
-.armed-comment summary::-webkit-details-marker {
+.fma-comment summary::-webkit-details-marker {
     display: none;
 }
 
-.armed-comment p,
-.armed-comment-mobile {
+.fma-comment p,
+.fma-comment-mobile {
     position: absolute;
     z-index: 2;
     right: 0;
@@ -380,8 +380,13 @@ h1 {
     text-shadow: none;
 }
 
-.armed-comment-mobile {
+.fma-comment-mobile {
     display: none;
+}
+
+#atComment p {
+    left: 0;
+    right: auto;
 }
 
 .armed-hidden {
@@ -845,12 +850,16 @@ button {
         font-size: 9px;
     }
 
-    .armed-comment p {
+    .fma-comment p {
         display: none;
     }
 
-    .fma:has(#armedRollComment[open]:not([hidden])) #armedRollCommentMobile,
-    .fma:has(#armedPitchComment[open]:not([hidden])) #armedPitchCommentMobile {
+    .pfd-sky:has(#atComment[open]:not([hidden])) #atCommentMobile,
+    .pfd-sky:has(#rollComment[open]:not([hidden])) #rollCommentMobile,
+    .pfd-sky:has(#pitchComment[open]:not([hidden])) #pitchCommentMobile,
+    .pfd-sky:has(#armedRollComment[open]:not([hidden])) #armedRollCommentMobile,
+    .pfd-sky:has(#armedPitchComment[open]:not([hidden])) #armedPitchCommentMobile,
+    .pfd-sky:has(#afdsComment[open]:not([hidden])) #afdsCommentMobile {
         display: block;
         position: static;
         grid-column: 1 / -1;
@@ -859,8 +868,8 @@ button {
         overflow-wrap: anywhere;
     }
 
-    .fma:has(.armed-comment[open]:not([hidden])) .afds-label,
-    .fma:has(.armed-comment[open]:not([hidden])) #afds {
+    .pfd-sky:has(.fma-comment[open]:not([hidden])) .afds-label,
+    .pfd-sky:has(.fma-comment[open]:not([hidden])) #afds {
         grid-row: auto;
     }
 
@@ -1227,11 +1236,20 @@ button {
 
             <div class="fma-labels">
 
-                <div>AUTOTHROTTLE</div>
+                <div>AUTOTHROTTLE <details class="fma-comment" id="atComment" hidden>
+                    <summary aria-label="Explain autothrottle" aria-controls="atCommentText atCommentMobile">i</summary>
+                    <p id="atCommentText"></p>
+                </details></div>
 
-                <div>ROLL</div>
+                <div>ROLL <details class="fma-comment" id="rollComment" hidden>
+                    <summary aria-label="Explain active roll" aria-controls="rollCommentText rollCommentMobile">i</summary>
+                    <p id="rollCommentText"></p>
+                </details></div>
 
-                <div>PITCH</div>
+                <div>PITCH <details class="fma-comment" id="pitchComment" hidden>
+                    <summary aria-label="Explain active pitch" aria-controls="pitchCommentText pitchCommentMobile">i</summary>
+                    <p id="pitchCommentText"></p>
+                </details></div>
 
             </div>
 
@@ -1303,6 +1321,10 @@ button {
 
 
 
+                <p class="fma-comment-mobile" id="atCommentMobile"></p>
+                <p class="fma-comment-mobile" id="rollCommentMobile"></p>
+                <p class="fma-comment-mobile" id="pitchCommentMobile"></p>
+
                 <!-- ARMED MODES -->
 
                 <div
@@ -1317,8 +1339,8 @@ button {
 
                     <div class="armed-label">
                         ARMED ROLL
-                        <details class="armed-comment" id="armedRollComment" hidden>
-                            <summary aria-label="Explain armed roll mode">i</summary>
+                        <details class="fma-comment" id="armedRollComment" hidden>
+                            <summary aria-label="Explain armed roll" aria-controls="armedRollCommentText armedRollCommentMobile">i</summary>
                             <p id="armedRollCommentText"></p>
                         </details>
                     </div>
@@ -1349,8 +1371,8 @@ button {
 
                     <div class="armed-label">
                         ARMED PITCH
-                        <details class="armed-comment" id="armedPitchComment" hidden>
-                            <summary aria-label="Explain armed pitch mode">i</summary>
+                        <details class="fma-comment" id="armedPitchComment" hidden>
+                            <summary aria-label="Explain armed pitch" aria-controls="armedPitchCommentText armedPitchCommentMobile">i</summary>
                             <p id="armedPitchCommentText"></p>
                         </details>
                     </div>
@@ -1374,13 +1396,16 @@ button {
 
 
 
-                <p class="armed-comment-mobile" id="armedRollCommentMobile"></p>
-                <p class="armed-comment-mobile" id="armedPitchCommentMobile"></p>
+                <p class="fma-comment-mobile" id="armedRollCommentMobile"></p>
+                <p class="fma-comment-mobile" id="armedPitchCommentMobile"></p>
 
                 <!-- AFDS -->
 
                 <div class="afds-label">
-                    AFDS
+                    AFDS <details class="fma-comment" id="afdsComment" hidden>
+                    <summary aria-label="Explain AFDS" aria-controls="afdsCommentText afdsCommentMobile">i</summary>
+                    <p id="afdsCommentText"></p>
+                </details>
                 </div>
 
 
@@ -1396,6 +1421,8 @@ button {
                     <option>LAND 3</option>
 
                 </select>
+
+                <p class="fma-comment-mobile" id="afdsCommentMobile"></p>
 
 
             </div>
@@ -1647,6 +1674,78 @@ const armedVSComment =
 const armedLnavVorLocComment =
     "You’ll see “LNAV VOR/LOC” in Armed Roll when VOR/LOC is armed for the approach and LNAV is armed for the missed approach.";
 
+const lnavVnavComment =
+    "If available and armed before takeoff, LNAV becomes active at 50 ft AGL and VNAV at 400 ft AGL.";
+
+const throttleHoldComment =
+    "At 84 kt on the takeoff roll, the autothrottle switches from N1 to THR HLD and stops driving the thrust levers. At about 800 ft RA, it transitions to ARM before climb thrust is selected.";
+
+const manualFlightAutothrottleComment =
+    "Takeoff and climb are the only phases where Boeing recommends using the autothrottle during manual flight. In all other phases, disconnect the autothrottle when you disconnect the autopilot.";
+
+const lnavFacComment =
+    "You’ll see “LNAV FAC” in Armed Roll when FAC is armed for the approach and LNAV is armed for the missed approach.";
+
+const takeoffRollComment =
+    "When TO/GA is pressed, some 737s use wings-level guidance until another roll mode engages, such as LNAV. Others can use HDG SEL during takeoff.";
+
+const climbThrustComment =
+    "When climb thrust is selected, the A/T mode remains N1. Thrust reduces to the new climb thrust limit, with the rating displayed on the TMA (Thrust Mode Annunciation) and the value shown by the N1 bug and on the FMC N1 LIMIT page.";
+
+const vnavClimbComment =
+    "VNAV SPD is the normal pitch mode during VNAV climb until altitude capture begins.";
+
+const altitudeCaptureComment =
+    "ALT ACQ is the temporary pitch mode used for all altitude captures. During ALT ACQ, the autothrottle controls speed in FMC SPD or MCP SPD.";
+
+const vnavPathComment =
+    "VNAV PTH maintains an FMC altitude constraint that is part of the planned vertical path. An MCP altitude restriction (e.g. assigned by ATC) results in VNAV ALT.";
+
+const vnavAltitudeComment =
+    "VNAV ALT maintains an MCP altitude restriction (e.g. assigned by ATC). FMC altitude constraints result in VNAV PTH.";
+
+const descentRetardComment =
+    "RETARD is a temporary autothrottle mode that moves the thrust levers toward idle. During descent, it is normally followed by ARM.";
+
+const descentArmComment =
+    "ARM is the autothrottle mode that normally follows RETARD after the thrust levers reach idle during descent.";
+
+const abovePathComment =
+    "When the aircraft is above the FMC descent path, VNAV SPD maintains target speed while descending toward the path. Pilot input, such as additional speed or drag, might be needed to regain the path. Once recaptured, VNAV normally transitions to VNAV PTH.";
+
+const singleChannelComment =
+    "After localizer capture in APP mode, the A/P status changes from CMD to SINGLE CH. This indicates that the approach mode is armed, but the system is not operating in dual-channel mode.";
+
+const vorCmdComment =
+    "CMD with VOR captured indicates that only VOR mode is engaged and APP mode is not armed. With APP mode selected, localizer capture would change the A/P status to SINGLE CH.";
+
+const ianCmdComment =
+    "During an IAN approach, the A/P status remains CMD, including after FAC and G/P capture. IAN uses a single autopilot, so there is no dual-channel self-test, no autoland, or autopilot go-around capability.";
+
+const manualGoAroundComment =
+    "After a manually flown approach, pressing TO/GA engages the TO/GA pitch mode, but the autothrottle remains disconnected. Go-around thrust must be set manually.";
+
+const singleChannelGoAroundComment =
+    "After a single-channel autopilot approach, pressing TO/GA automatically disconnects the autopilot and the AFDS status reverts to FD. Manual control is required.";
+
+const dualChannelGoAroundComment =
+    "After the dual-channel self-test is complete, pressing TO/GA initiates a fully automatic go-around with A/T GA and AFDS status CMD.";
+
+const goAroundThrustComment =
+    "The first TO/GA press commands reduced go-around thrust. A second press, after reduced thrust is established, commands full go-around thrust.";
+
+const landingCapabilityComment =
+    "LAND 3 indicates fail-operational capability. LAND 2 indicates that a failure has degraded the system to fail-passive capability.";
+
+const lnavRolloutComment =
+    "You’ll see “LNAV ROLLOUT” in Armed Roll when LNAV is armed for the missed approach and ROLLOUT is armed to maintain the runway centerline after touchdown.";
+
+const autolandRetardComment =
+    "At approximately 27 ft RA, the autothrottle moves the thrust levers toward idle and RETARD is displayed. RETARD remains indicated until the autothrottle automatically disconnects approximately two seconds after touchdown.";
+
+const activeRolloutComment =
+    "After touchdown, ROLLOUT remains engaged and maintains the runway centerline until the autopilots are manually disconnected.";
+
 const questionBank = [
 
 
@@ -1660,6 +1759,8 @@ const questionBank = [
     horizontal: "Wings level option",
     armedCondition: "LNAV and VNAV armed",
     afdsCondition: "Manual flight with FD",
+    pitchComment: lnavVnavComment,
+    rollComment: takeoffRollComment,
     at: "N1",
     roll: "",
     pitch: "TO/GA",
@@ -1674,6 +1775,8 @@ const questionBank = [
     horizontal: "HDG SEL option",
     armedCondition: "VNAV armed",
     afdsCondition: "Manual flight with FD",
+    pitchComment: lnavVnavComment,
+    rollComment: takeoffRollComment,
     at: "N1",
     roll: "HDG SEL",
     pitch: "TO/GA",
@@ -1688,6 +1791,9 @@ const questionBank = [
     horizontal: "Wings level option",
     armedCondition: "LNAV and VNAV armed",
     afdsCondition: "Manual flight with FD",
+    pitchComment: lnavVnavComment,
+    atComment: throttleHoldComment,
+    rollComment: takeoffRollComment,
     at: "THR HLD",
     roll: "",
     pitch: "TO/GA",
@@ -1701,7 +1807,10 @@ const questionBank = [
     vertical: "Takeoff roll — passing 84 kt",
     horizontal: "HDG SEL option",
     armedCondition: "VNAV armed",
-    afdsCondition: "",
+    afdsCondition: "Manual flight with FD",
+    pitchComment: lnavVnavComment,
+    atComment: throttleHoldComment,
+    rollComment: takeoffRollComment,
     at: "THR HLD",
     roll: "HDG SEL",
     pitch: "TO/GA",
@@ -1715,7 +1824,10 @@ const questionBank = [
     vertical: "After liftoff — below LNAV engagement altitude",
     horizontal: "Wings level option",
     armedCondition: "LNAV and VNAV armed",
-    afdsCondition: "",
+    afdsCondition: "Manual flight with FD",
+    pitchComment: lnavVnavComment,
+    atComment: throttleHoldComment,
+    rollComment: takeoffRollComment,
     at: "THR HLD",
     roll: "",
     pitch: "TO/GA",
@@ -1729,7 +1841,10 @@ const questionBank = [
     vertical: "After liftoff — below LNAV engagement altitude",
     horizontal: "HDG SEL option",
     armedCondition: "VNAV armed",
-    afdsCondition: "",
+    afdsCondition: "Manual flight with FD",
+    pitchComment: lnavVnavComment,
+    atComment: throttleHoldComment,
+    rollComment: takeoffRollComment,
     at: "THR HLD",
     roll: "HDG SEL",
     pitch: "TO/GA",
@@ -1743,7 +1858,9 @@ const questionBank = [
     vertical: "Initial climb — below 800 ft RA",
     horizontal: "LNAV engaged",
     armedCondition: "VNAV armed",
-    afdsCondition: "",
+    afdsCondition: "Manual flight with FD",
+    rollComment: lnavVnavComment,
+    atComment: throttleHoldComment,
     at: "THR HLD",
     roll: "LNAV",
     pitch: "TO/GA",
@@ -1757,7 +1874,9 @@ const questionBank = [
     vertical: "Initial climb — above 800 ft RA, before climb thrust engages",
     horizontal: "LNAV engaged",
     armedCondition: "VNAV armed",
-    afdsCondition: "",
+    afdsCondition: "Manual flight with FD",
+    rollComment: lnavVnavComment,
+    atComment: throttleHoldComment,
     at: "ARM",
     roll: "LNAV",
     pitch: "TO/GA",
@@ -1771,7 +1890,9 @@ const questionBank = [
     vertical: "Climb — climb thrust selected, still in TO/GA pitch mode",
     horizontal: "LNAV engaged",
     armedCondition: "VNAV armed",
-    afdsCondition: "",
+    afdsCondition: "Manual flight with FD",
+    rollComment: lnavVnavComment,
+    atComment: climbThrustComment,
     at: "N1",
     roll: "LNAV",
     pitch: "TO/GA",
@@ -1786,6 +1907,9 @@ const questionBank = [
     horizontal: "LNAV engaged",
     armedCondition: "NONE",
     afdsCondition: "One AP engaged",
+    rollComment: lnavVnavComment,
+    atComment: climbThrustComment,
+    pitchComment: vnavClimbComment,
     at: "N1",
     roll: "LNAV",
     pitch: "VNAV SPD",
@@ -1834,6 +1958,7 @@ const questionBank = [
     horizontal: "LNAV",
     armedCondition: "NONE",
     afdsCondition: "One AP engaged",
+    pitchComment: vnavClimbComment,
     at: "N1",
     roll: "LNAV",
     pitch: "VNAV SPD",
@@ -1848,6 +1973,7 @@ const questionBank = [
     horizontal: "LNAV",
     armedCondition: "NONE",
     afdsCondition: "Manual flight with FD",
+    pitchComment: vnavClimbComment,
     at: "N1",
     roll: "LNAV",
     pitch: "VNAV SPD",
@@ -1868,6 +1994,7 @@ const questionBank = [
     horizontal: "LNAV",
     armedCondition: "NONE",
     afdsCondition: "One AP engaged",
+    pitchComment: altitudeCaptureComment,
     at: "FMC SPD",
     roll: "LNAV",
     pitch: "ALT ACQ",
@@ -1882,6 +2009,7 @@ const questionBank = [
     horizontal: "LNAV",
     armedCondition: "NONE",
     afdsCondition: "One AP engaged",
+    pitchComment: vnavPathComment,
     at: "FMC SPD",
     roll: "LNAV",
     pitch: "VNAV PTH",
@@ -1896,6 +2024,7 @@ const questionBank = [
     horizontal: "LNAV",
     armedCondition: "NONE",
     afdsCondition: "One AP engaged",
+    pitchComment: vnavAltitudeComment,
     at: "FMC SPD",
     roll: "LNAV",
     pitch: "VNAV ALT",
@@ -1910,6 +2039,7 @@ const questionBank = [
     horizontal: "HDG SEL",
     armedCondition: "NONE",
     afdsCondition: "One AP engaged",
+    pitchComment: altitudeCaptureComment,
     at: "MCP SPD",
     roll: "HDG SEL",
     pitch: "ALT ACQ",
@@ -1970,6 +2100,7 @@ const questionBank = [
     horizontal: "LNAV",
     armedCondition: "NONE",
     afdsCondition: "One AP engaged",
+    pitchComment: vnavPathComment,
     at: "FMC SPD",
     roll: "LNAV",
     pitch: "VNAV PTH",
@@ -1990,6 +2121,7 @@ const questionBank = [
     horizontal: "HDG SEL",
     armedCondition: "NONE",
     afdsCondition: "One AP engaged",
+    atComment: descentRetardComment,
     at: "RETARD",
     roll: "HDG SEL",
     pitch: "MCP SPD",
@@ -2004,6 +2136,7 @@ const questionBank = [
     horizontal: "LNAV",
     armedCondition: "NONE",
     afdsCondition: "One AP engaged",
+    atComment: descentArmComment,
     at: "ARM",
     roll: "LNAV",
     pitch: "MCP SPD",
@@ -2046,6 +2179,8 @@ const questionBank = [
     horizontal: "LNAV",
     armedCondition: "NONE",
     afdsCondition: "One AP engaged",
+    atComment: descentRetardComment,
+    pitchComment: abovePathComment,
     at: "RETARD",
     roll: "LNAV",
     pitch: "VNAV SPD",
@@ -2060,6 +2195,8 @@ const questionBank = [
     horizontal: "LNAV",
     armedCondition: "NONE",
     afdsCondition: "One AP engaged",
+    atComment: descentArmComment,
+    pitchComment: abovePathComment,
     at: "ARM",
     roll: "LNAV",
     pitch: "VNAV SPD",
@@ -2074,6 +2211,7 @@ const questionBank = [
     horizontal: "LNAV",
     armedCondition: "NONE",
     afdsCondition: "One AP engaged",
+    pitchComment: altitudeCaptureComment,
     at: "FMC SPD",
     roll: "LNAV",
     pitch: "ALT ACQ",
@@ -2088,6 +2226,7 @@ const questionBank = [
     horizontal: "LNAV",
     armedCondition: "NONE",
     afdsCondition: "One AP engaged",
+    pitchComment: vnavPathComment,
     at: "FMC SPD",
     roll: "LNAV",
     pitch: "VNAV PTH",
@@ -2102,6 +2241,7 @@ const questionBank = [
     horizontal: "LNAV",
     armedCondition: "NONE",
     afdsCondition: "One AP engaged",
+    pitchComment: vnavAltitudeComment,
     at: "FMC SPD",
     roll: "LNAV",
     pitch: "VNAV ALT",
@@ -2116,6 +2256,7 @@ const questionBank = [
     horizontal: "HDG SEL",
     armedCondition: "NONE",
     afdsCondition: "One AP engaged",
+    pitchComment: altitudeCaptureComment,
     at: "MCP SPD",
     roll: "HDG SEL",
     pitch: "ALT ACQ",
@@ -2150,6 +2291,7 @@ const questionBank = [
     horizontal: "ILS — LOC captured",
     armedCondition: "ILS APP mode armed + LNAV armed for missed approach",
     afdsCondition: "Manual flight with FD",
+    atComment: manualFlightAutothrottleComment,
     at: "",
     roll: "VOR/LOC",
     pitch: "ALT HOLD",
@@ -2164,6 +2306,7 @@ const questionBank = [
     horizontal: "ILS — LOC captured",
     armedCondition: "ILS APP mode armed + LNAV armed for missed approach",
     afdsCondition: "One AP engaged",
+    afdsComment: singleChannelComment,
     at: "MCP SPD",
     roll: "VOR/LOC",
     pitch: "ALT HOLD",
@@ -2178,6 +2321,7 @@ const questionBank = [
     horizontal: "LOC captured",
     armedCondition: "LNAV armed for missed approach",
     afdsCondition: "Manual flight with FD",
+    atComment: manualFlightAutothrottleComment,
     at: "",
     roll: "VOR/LOC",
     pitch: "G/S",
@@ -2192,6 +2336,7 @@ const questionBank = [
     horizontal: "LOC captured",
     armedCondition: "LNAV armed for missed approach",
     afdsCondition: "One AP engaged",
+    afdsComment: singleChannelComment,
     at: "MCP SPD",
     roll: "VOR/LOC",
     pitch: "G/S",
@@ -2206,6 +2351,7 @@ const questionBank = [
     horizontal: "FAC captured",
     armedCondition: "LNAV armed for missed approach",
     afdsCondition: "Manual flight with FD",
+    atComment: manualFlightAutothrottleComment,
     at: "",
     roll: "FAC",
     pitch: "G/P",
@@ -2220,6 +2366,8 @@ const questionBank = [
     horizontal: "FAC captured",
     armedCondition: "IAN APP mode armed + LNAV armed for missed approach",
     afdsCondition: "One AP engaged",
+    pitchComment: vnavPathComment,
+    afdsComment: ianCmdComment,
     at: "FMC SPD",
     roll: "FAC",
     pitch: "VNAV PTH",
@@ -2234,6 +2382,7 @@ const questionBank = [
     horizontal: "FAC captured",
     armedCondition: "LNAV armed for missed approach",
     afdsCondition: "One AP engaged",
+    afdsComment: ianCmdComment,
     at: "MCP SPD",
     roll: "FAC",
     pitch: "G/P",
@@ -2248,6 +2397,7 @@ const questionBank = [
     horizontal: "VOR captured",
     armedCondition: "LNAV armed for missed approach",
     afdsCondition: "Manual flight with FD",
+    atComment: manualFlightAutothrottleComment,
     at: "",
     roll: "VOR/LOC",
     pitch: "ALT HOLD",
@@ -2262,6 +2412,7 @@ const questionBank = [
     horizontal: "VOR captured",
     armedCondition: "LNAV armed for missed approach",
     afdsCondition: "One AP engaged",
+    afdsComment: vorCmdComment,
     at: "MCP SPD",
     roll: "VOR/LOC",
     pitch: "ALT HOLD",
@@ -2291,6 +2442,8 @@ const questionBank = [
     horizontal: "LNAV",
     armedCondition: "IAN APP mode armed + LNAV armed for missed approach",
     afdsCondition: "One AP engaged",
+    armedRollComment: lnavFacComment,
+    afdsComment: ianCmdComment,
     at: "FMC SPD",
     roll: "LNAV",
     pitch: "VNAV PTH",
@@ -2326,6 +2479,7 @@ const questionBank = [
     horizontal: "Wings level / ground-track option",
     armedCondition: "NONE",
     afdsCondition: "After manual flight with FD",
+    atComment: manualGoAroundComment,
     at: "",
     roll: "",
     pitch: "TO/GA",
@@ -2340,6 +2494,7 @@ const questionBank = [
     horizontal: "LNAV option",
     armedCondition: "NONE",
     afdsCondition: "After manual flight with FD",
+    atComment: manualGoAroundComment,
     at: "",
     roll: "LNAV",
     pitch: "TO/GA",
@@ -2354,6 +2509,8 @@ const questionBank = [
     horizontal: "LNAV option",
     armedCondition: "NONE",
     afdsCondition: "After single channel AP approach",
+    afdsComment: singleChannelGoAroundComment,
+    atComment: goAroundThrustComment,
     at: "GA",
     roll: "LNAV",
     pitch: "TO/GA",
@@ -2368,6 +2525,8 @@ const questionBank = [
     horizontal: "LNAV option",
     armedCondition: "NONE",
     afdsCondition: "After DUAL channel approach, self-test passed",
+    afdsComment: dualChannelGoAroundComment,
+    atComment: goAroundThrustComment,
     at: "GA",
     roll: "LNAV",
     pitch: "TO/GA",
@@ -2388,6 +2547,7 @@ const questionBank = [
     horizontal: "LOC captured",
     armedCondition: "Modes armed according to autoland procedure + LNAV armed for missed approach",
     afdsCondition: "Dual Channel AP, Fail-Operational",
+    afdsComment: singleChannelComment,
     at: "MCP SPD",
     roll: "VOR/LOC",
     pitch: "G/S",
@@ -2402,6 +2562,8 @@ const questionBank = [
     horizontal: "LOC captured",
     armedCondition: "Modes armed according to autoland procedure + LNAV armed for missed approach",
     afdsCondition: "Dual Channel AP, Fail-Operational",
+    afdsComment: landingCapabilityComment,
+    armedRollComment: lnavRolloutComment,
     at: "MCP SPD",
     roll: "VOR/LOC",
     pitch: "G/S",
@@ -2416,6 +2578,8 @@ const questionBank = [
     horizontal: "LOC captured",
     armedCondition: "Modes armed according to autoland procedure + LNAV armed for missed approach",
     afdsCondition: "Dual Channel AP, Fail-Operational",
+    afdsComment: landingCapabilityComment,
+    armedRollComment: lnavRolloutComment,
     at: "MCP SPD",
     roll: "VOR/LOC",
     pitch: "FLARE",
@@ -2430,6 +2594,9 @@ const questionBank = [
     horizontal: "LOC captured",
     armedCondition: "Modes armed according to autoland procedure + LNAV armed for missed approach",
     afdsCondition: "Dual Channel AP, Fail-Operational",
+    afdsComment: landingCapabilityComment,
+    armedRollComment: lnavRolloutComment,
+    atComment: autolandRetardComment,
     at: "RETARD",
     roll: "VOR/LOC",
     pitch: "FLARE",
@@ -2444,6 +2611,9 @@ const questionBank = [
     horizontal: "ROLLOUT engaged",
     armedCondition: "Modes armed according to autoland procedure",
     afdsCondition: "Dual Channel AP, Fail-Operational",
+    afdsComment: landingCapabilityComment,
+    atComment: autolandRetardComment,
+    rollComment: activeRolloutComment,
     at: "RETARD",
     roll: "ROLLOUT",
     pitch: "FLARE",
@@ -2458,6 +2628,8 @@ const questionBank = [
     horizontal: "ROLLOUT engaged",
     armedCondition: "Modes armed according to autoland procedure",
     afdsCondition: "Dual Channel AP, Fail-Operational",
+    afdsComment: landingCapabilityComment,
+    rollComment: activeRolloutComment,
     at: "",
     roll: "ROLLOUT",
     pitch: "FLARE",
@@ -3430,12 +3602,12 @@ function clearSelectStyle(element) {
    LOAD QUESTION
    ========================================================= */
 
-function updateArmedModeComments(question) {
-    const canShowComments = isPracticeMode() && includeArmedModes;
-
-    for (const id of ["armedRollComment", "armedPitchComment"]) {
+function updateFmaComments(question) {
+    for (const field of ["at", "roll", "pitch", "armedRoll", "armedPitch", "afds"]) {
+        const id = field + "Comment";
         const comment = document.getElementById(id);
-        const text = canShowComments ? question?.[id] : "";
+        const canShowComment = isPracticeMode() && (includeArmedModes || !field.startsWith("armed"));
+        const text = canShowComment ? question?.[id] : "";
         comment.open = false;
         comment.hidden = !text;
         document.getElementById(id + "Text").textContent = text || "";
@@ -3445,7 +3617,7 @@ function updateArmedModeComments(question) {
 
 
 function loadQuestion(questionIndex = currentQuestion) {
-    updateArmedModeComments();
+    updateFmaComments();
 
     const q =
         activeQuestions[
@@ -3915,7 +4087,7 @@ function showCorrectAnswer() {
 
     const question = activeQuestions[currentQuestion];
     fillCorrectFMA(question);
-    updateArmedModeComments(question);
+    updateFmaComments(question);
 
     const feedback = document.getElementById("feedback");
     feedback.innerHTML = correctAnswerHTML(question);
@@ -3951,7 +4123,7 @@ function checkAnswer() {
         result.correct
     ) {
 
-        updateArmedModeComments(result.question);
+        updateFmaComments(result.question);
         feedback.textContent =
             "Correct";
 
