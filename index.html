@@ -229,6 +229,7 @@ h1 {
    ========================= */
 
 .pfd-sky {
+    --fma-comment-icon-size: 22px;
     min-height: 260px;
     background: #4f91bd;
     padding: 28px 28px 35px;
@@ -314,6 +315,10 @@ h1 {
 }
 
 .armed-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--fma-comment-icon-size);
     color: white;
     font-size: 10px;
     font-weight: bold;
@@ -349,8 +354,8 @@ h1 {
 .fma-comment summary {
     display: grid;
     place-items: center;
-    width: 22px;
-    height: 22px;
+    width: var(--fma-comment-icon-size);
+    height: var(--fma-comment-icon-size);
     list-style: none;
     border-radius: 50%;
     background: #ffdb41;
