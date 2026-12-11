@@ -10,6 +10,7 @@ const status = document.querySelector("#status");
 const start = document.querySelector("#start");
 const workbench = document.querySelector("#workbench");
 const seam = document.querySelector("#seam");
+const completionDialog = document.querySelector("#puzzle-complete");
 const preview = document.querySelector("#piece-preview");
 const previewImage = document.querySelector("#preview-image");
 const previewDrag = document.querySelector("#drag-preview");
@@ -17,6 +18,7 @@ const groups = new Set();
 const slots = new Map();
 let drag;
 let previewPiece;
+let completed = false;
 
 function shuffled(items) {
     const result = [...items];
@@ -37,6 +39,7 @@ function picture(piece) {
 
 function begin() {
     cancelDrag();
+    completed = false;
     groups.clear();
     slots.clear();
     tray.replaceChildren();
@@ -256,8 +259,12 @@ function drop(event) {
     }
     showSeam(null);
     const total = [...groups].reduce((count, item) => count + item.parts.length, 0);
-    status.textContent = groups.size === 1 && total === pieces.length
-        ? "Puzzle complete" : `${total} / ${pieces.length} pieces placed`;
+    const solved = groups.size === 1 && total === pieces.length;
+    status.textContent = solved ? "Puzzle complete" : `${total} / ${pieces.length} pieces placed`;
+    if (solved && !completed) {
+        completed = true;
+        completionDialog?.showModal();
+    }
 }
 
 previewDrag.addEventListener("pointerdown", event => {
