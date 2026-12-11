@@ -25,7 +25,7 @@ function shuffled(items) {
 
 function picture(piece) {
     const img = new Image();
-    img.src = `./puzzle-assets/piece-${piece.id}.jpg`;
+    img.src = `./puzzle-assets/piece-${piece.id}.webp`;
     img.alt = "";
     img.draggable = false;
     return img;
