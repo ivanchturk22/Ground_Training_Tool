@@ -178,5 +178,5 @@ export const lamps = [
     {"id":"LE-2015:3-14","x":227,"y":1046,"w":27,"h":63,"expected":"off","fuel":false,"patches":{"off":["lamps-3.webp",480,0]},"bank":"left"},
     {"id":"LE-2015:3-15","x":137,"y":1049,"w":25,"h":30,"expected":"off","fuel":false,"patches":{"off":["lamps-3.webp",600,0]},"bank":"left"},
     {"id":"LE-2015:3-16","x":165,"y":1058,"w":25,"h":31,"expected":"off","fuel":false,"patches":{"off":["lamps-3.webp",720,0]},"bank":"left"},
-    {"id":"fuel-crossfeed","x":258,"y":3220,"w":105,"h":54,"expected":"dim","fuel":true,"patches":{"bright":["lamps-3.webp",840,0],"dim":["lamps-3.webp",0,72],"off":["lamps-3.webp",120,72]}}
+    {"id":"fuel-crossfeed","x":258,"y":3220,"w":105,"h":54,"expected":"off","fuel":true,"patches":{"dim":["lamps-3.webp",0,72]}}
 ];

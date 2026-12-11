@@ -1,4 +1,4 @@
-import { panel, lamps } from "./preflight-data.js?v=2";
+import { panel, lamps } from "./preflight-data.js?v=3";
 
 const surface = document.querySelector("#panel");
 const canvas = surface.querySelector("canvas");
@@ -49,6 +49,43 @@ async function loadImage(file) {
     image.src = `./preflight-assets/${file}`;
     await image.decode();
     artwork.set(file, image);
+}
+
+
+// Match the neighbouring SPAR VALVE CLOSED indicator's face and lettering.
+// The Crossfeed artwork supplies the shape and detail in every state.
+function prepareCrossfeedArtwork() {
+    const lamp = lamps.find(item => item.id === "fuel-crossfeed");
+    const [file, x, y] = lamp.patches.dim;
+    const palettes = {
+        bright: [[8, 34, 85], [28, 124, 187], [61, 161, 214], [152, 207, 241], [198, 239, 255]],
+        dim: [[11, 26, 53], [35, 93, 132], [57, 115, 149], [118, 150, 170], [149, 173, 192]],
+        off: [[31, 35, 39], [47, 57, 64], [51, 61, 67], [59, 66, 71], [64, 69, 74]]
+    };
+    const levels = [25, 35, 41, 46, 60];
+
+    for (const [state, palette] of Object.entries(palettes)) {
+        const detail = document.createElement("canvas");
+        detail.width = lamp.w;
+        detail.height = lamp.h;
+        const paint = detail.getContext("2d");
+        paint.drawImage(artwork.get(file), x, y, lamp.w, lamp.h, 0, 0, lamp.w, lamp.h);
+        const pixels = paint.getImageData(0, 0, lamp.w, lamp.h);
+        for (let i = 0; i < pixels.data.length; i += 4) {
+            const luminance = pixels.data[i] * .2126 + pixels.data[i + 1] * .7152 + pixels.data[i + 2] * .0722;
+            let upper = 1;
+            while (upper < levels.length - 1 && luminance > levels[upper]) upper++;
+            const fraction = Math.max(0, Math.min(1, (luminance - levels[upper - 1]) / (levels[upper] - levels[upper - 1])));
+            for (let channel = 0; channel < 3; channel++) {
+                const low = palette[upper - 1][channel];
+                pixels.data[i + channel] = low + fraction * (palette[upper][channel] - low);
+            }
+        }
+        paint.putImageData(pixels, 0, 0);
+        const key = "crossfeed-" + state;
+        artwork.set(key, detail);
+        lamp.patches[state] = [key, 0, 0];
+    }
 }
 
 function draw() {
@@ -189,6 +226,7 @@ try {
         for (const [file] of Object.values(lamp.patches)) files.add(file);
     }
     await Promise.all([...files].map(loadImage));
+    prepareCrossfeedArtwork();
     for (const lamp of lamps) lamp.state = "bright";
     controls.forEach(addLamp);
     draw();
