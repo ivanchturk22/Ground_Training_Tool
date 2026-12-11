@@ -1,4 +1,4 @@
-import { panel, lamps } from "./preflight-data.js";
+import { panel, lamps } from "./preflight-data.js?v=2";
 
 const surface = document.querySelector("#panel");
 const canvas = surface.querySelector("canvas");
@@ -9,7 +9,9 @@ const result = document.querySelector("#result");
 const menu = document.querySelector("#fuel-options");
 const menuTitle = document.querySelector("#fuel-title");
 const fuelCycle = ["off", "dim", "bright"];
-const fuelNames = {
+const lightNames = {
+    "14:55": "Left forward overwing", "14:77": "Right forward overwing",
+    "14:53": "Left aft overwing", "14:75": "Right aft overwing",
     "14:140": "Left engine valve closed", "14:139": "Right engine valve closed",
     "14:146": "Left spar valve closed", "14:145": "Right spar valve closed",
     "14:88": "Left fuel filter bypass", "14:61": "Right fuel filter bypass",
@@ -18,12 +20,28 @@ const fuelNames = {
     "14:72": "Right forward fuel pump low pressure", "14:44": "Right aft fuel pump low pressure",
     "fuel-crossfeed": "Crossfeed valve open"
 };
+const wingBanks = ["left", "right"].map(side => {
+    const members = lamps.filter(lamp => lamp.bank === side);
+    const x = Math.min(...members.map(lamp => lamp.x));
+    const y = Math.min(...members.map(lamp => lamp.y));
+    return {
+        id: side + "-le-devices", members, x, y,
+        w: Math.max(...members.map(lamp => lamp.x + lamp.w)) - x,
+        h: Math.max(...members.map(lamp => lamp.y + lamp.h)) - y,
+        expected: "off"
+    };
+});
+const controls = [...lamps.filter(lamp => !lamp.bank), ...wingBanks];
+Object.assign(lightNames, {
+    "left-le-devices": "Left LE devices",
+    "right-le-devices": "Right LE devices"
+});
 const artwork = new Map();
 let checked = false;
 let menuLamp;
 
 function lampName(lamp) {
-    return fuelNames[lamp.id] ?? `Overhead light ${lamp.number}`;
+    return lightNames[lamp.id] ?? `Overhead light ${lamp.number}`;
 }
 
 async function loadImage(file) {
@@ -48,8 +66,8 @@ function draw() {
 
 function updateFeedback() {
     let errors = 0;
-    for (const lamp of lamps) {
-        const incorrect = checked && lamp.state !== lamp.expected;
+    for (const lamp of controls) {
+        const incorrect = checked && lamp.expected !== null && lamp.state !== lamp.expected;
         if (incorrect) errors++;
         const state = lamp.state === "bright" && !lamp.fuel ? "on" : lamp.state;
         lamp.button.classList.toggle("incorrect", incorrect);
@@ -60,6 +78,7 @@ function updateFeedback() {
 
 function setState(lamp, state) {
     lamp.state = state;
+    for (const member of lamp.members ?? []) member.state = state;
     lamp.pristine = false;
     draw();
     updateFeedback();
@@ -152,7 +171,8 @@ check.addEventListener("click", () => {
 });
 reset.addEventListener("click", () => {
     checked = false;
-    for (const lamp of lamps) {
+    for (const lamp of lamps) lamp.state = "bright";
+    for (const lamp of controls) {
         lamp.state = "bright";
         lamp.pristine = true;
     }
@@ -169,7 +189,8 @@ try {
         for (const [file] of Object.values(lamp.patches)) files.add(file);
     }
     await Promise.all([...files].map(loadImage));
-    lamps.forEach(addLamp);
+    for (const lamp of lamps) lamp.state = "bright";
+    controls.forEach(addLamp);
     draw();
     updateFeedback();
     check.disabled = reset.disabled = false;
