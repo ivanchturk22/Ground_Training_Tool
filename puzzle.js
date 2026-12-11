@@ -10,9 +10,13 @@ const status = document.querySelector("#status");
 const start = document.querySelector("#start");
 const workbench = document.querySelector("#workbench");
 const seam = document.querySelector("#seam");
+const preview = document.querySelector("#piece-preview");
+const previewImage = document.querySelector("#preview-image");
+const previewDrag = document.querySelector("#drag-preview");
 const groups = new Set();
 const slots = new Map();
 let drag;
+let previewPiece;
 
 function shuffled(items) {
     const result = [...items];
@@ -48,9 +52,19 @@ function begin() {
         tile.className = "tile";
         tile.setAttribute("aria-label", `Puzzle piece ${piece.id + 1}`);
         tile.append(picture(piece));
-        slot.append(tile);
+        const inspect = document.createElement("button");
+        inspect.type = "button";
+        inspect.className = "inspect";
+        inspect.setAttribute("aria-label", `Inspect puzzle piece ${piece.id + 1}`);
+        inspect.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>';
+        inspect.addEventListener("click", () => {
+            previewPiece = piece;
+            previewImage.src = tile.firstElementChild.src;
+            preview.showModal();
+        });
+        slot.append(tile, inspect);
         tray.append(slot);
-        slots.set(piece, tile);
+        slots.set(piece, slot);
         tile.addEventListener("pointerdown", event => pickUp(event, null, piece));
     }
     workbench.hidden = false;
@@ -105,19 +119,19 @@ function boardPoint(event) {
     return { x: (event.clientX - rect.left) * WIDTH / rect.width, y: (event.clientY - rect.top) * HEIGHT / rect.height, scale: WIDTH / rect.width };
 }
 
-function pickUp(event, existing, piece) {
+function pickUp(event, existing, piece, fromPreview = false) {
     if (drag || event.button !== 0) return;
     event.preventDefault();
     const point = boardPoint(event);
-    const rect = event.currentTarget.getBoundingClientRect();
-    const image = existing ? event.target : event.currentTarget.querySelector("img");
-    const imageRect = image?.getBoundingClientRect() ?? rect;
+    const imageRect = !existing && !fromPreview
+        ? event.currentTarget.querySelector("img").getBoundingClientRect()
+        : null;
     const group = existing ?? makeGroup(piece);
     drag = {
         group, existing, piece, pointer: event.pointerId,
         originalX: group.x, originalY: group.y,
-        offsetX: existing ? point.x - group.x : piece.x + piece.w * (event.clientX - imageRect.left) / imageRect.width,
-        offsetY: existing ? point.y - group.y : piece.y + piece.h * (event.clientY - imageRect.top) / imageRect.height
+        offsetX: existing ? point.x - group.x : piece.x + piece.w * (imageRect ? (event.clientX - imageRect.left) / imageRect.width : 0.5),
+        offsetY: existing ? point.y - group.y : piece.y + piece.h * (imageRect ? (event.clientY - imageRect.top) / imageRect.height : 0.5)
     };
     if (!existing) slots.get(piece).classList.add("picked");
     group.element.classList.add("dragging");
@@ -245,6 +259,12 @@ function drop(event) {
     status.textContent = groups.size === 1 && total === pieces.length
         ? "Puzzle complete" : `${total} / ${pieces.length} pieces placed`;
 }
+
+previewDrag.addEventListener("pointerdown", event => {
+    if (event.button !== 0 || !event.isPrimary || !previewPiece || drag) return;
+    preview.close();
+    pickUp(event, null, previewPiece, true);
+});
 
 start.addEventListener("click", begin);
 board.addEventListener("pointermove", move);

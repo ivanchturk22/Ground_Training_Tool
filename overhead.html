@@ -20,13 +20,47 @@ p { margin: 8px 0 16px; }
 h2 { margin: 0 0 8px; font-size: .9rem; }
 .well { position: relative; width: 100%; aspect-ratio: 3700 / 5400; }
 .tray { position: absolute; inset: 0; overflow-y: auto; background: #16242e; padding: 8px; border-radius: 10px; display: flex; flex-wrap: wrap; align-content: flex-start; align-items: flex-start; gap: 8px; container-type: inline-size; touch-action: pan-y; }
-.slot { position: relative; flex: none; width: var(--piece-width); aspect-ratio: var(--piece-ratio); border-radius: 4px; background: #1d303b; }
+.slot { position: relative; flex: none; width: var(--piece-width); margin-inline-start: max(0px, calc(24px - var(--piece-width))); aspect-ratio: var(--piece-ratio); border-radius: 4px; background: #1d303b; }
 .tile { position: absolute; inset: 0; padding: 0; border: 0; background: transparent; cursor: grab; touch-action: none; }
 .tile img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-.tile.picked, .tile.placed { visibility: hidden; }
-.board { position: absolute; inset: 0; background: #101d25; outline: 1px solid #546773; border-radius: 10px; touch-action: none; user-select: none; }
+.slot.picked, .slot.placed { visibility: hidden; }
+.inspect, .preview-control {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #74939e;
+    background: #182833;
+    color: #edf4f8;
+    border-radius: 7px;
+    cursor: pointer;
+}
+.inspect { position: absolute; right: 1px; bottom: 1px; width: 24px; height: 24px; }
+.inspect svg, .preview-control svg { width: 65%; height: 65%; }
+.preview {
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    border: 1px solid #546773;
+    border-radius: 10px;
+    background: #16242e;
+}
+.preview::backdrop { background: rgb(5 11 16 / 84%); }
+.preview-frame { position: relative; display: grid; place-items: center; min-width: 104px; min-height: 72px; }
+.preview-frame img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: calc(100vw - 26px);
+    max-height: calc(100dvh - 26px);
+    object-fit: contain;
+}
+.preview-control { position: absolute; width: 44px; height: 44px; }
+#close-preview { top: 6px; left: 6px; }
+#drag-preview { right: 6px; bottom: 6px; cursor: grab; touch-action: none; }
+.board { position: absolute; inset: 0; background: #101d25; outline: 1px solid #546773; border-radius: 10px; touch-action: pinch-zoom; user-select: none; }
 .group { position: absolute; inset: 0; pointer-events: none; }
-.group img { position: absolute; pointer-events: auto; cursor: grab; touch-action: none; }
+.group img { position: absolute; pointer-events: auto; cursor: grab; touch-action: pinch-zoom; }
 .group.dragging { z-index: 2; }
 .group.dragging img { pointer-events: none; }
 #seam { position: absolute; z-index: 3; pointer-events: none; border-radius: 3px; background: #ff535e; box-shadow: 0 0 5px #111; }
@@ -53,6 +87,19 @@ h2 { margin: 0 0 8px; font-size: .9rem; }
     </section>
 </div>
 </main>
+<dialog class="preview" id="piece-preview" aria-label="Puzzle piece preview">
+    <div class="preview-frame">
+        <img id="preview-image" alt="Overhead panel detail" draggable="false">
+        <form method="dialog">
+            <button class="preview-control" type="submit" id="close-preview" aria-label="Close preview" autofocus>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+        </form>
+        <button class="preview-control" type="button" id="drag-preview" aria-label="Drag piece" title="Hold and drag the piece">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6a6 6 0 0 1-6 6h-1a5 5 0 0 1-4-2l-4-5a1.6 1.6 0 0 1 2.5-2L8 14"/></svg>
+        </button>
+    </div>
+</dialog>
 <script type="module" src="./puzzle.js"></script>
 </body>
 </html>
