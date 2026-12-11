@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overhead Panel Puzzle | Ground Training Tool</title>
+<style>
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0d151c; color: #edf4f8; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at top, #203c4a, #0d151c 65%); }
+main { width: min(100%, 1040px); margin: auto; padding: clamp(44px, 10vw, 112px) 24px 64px; }
+h1 { margin: 0 0 36px; font-size: clamp(2rem, 6vw, 3.75rem); letter-spacing: -.045em; }
+.modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
+.module { display: block; padding: 16px; border: 1px solid #455b69; border-radius: 20px; background: #14232d; color: inherit; text-decoration: none; }
+a.module:hover, a.module:focus-visible { outline: 2px solid #70d9ef; outline-offset: 3px; }
+h2 { margin: 16px 4px 2px; font-size: 1.25rem; }
+.status { display: block; margin: 6px 4px 2px; color: #a9bac6; }
+.art { aspect-ratio: 16 / 9; display: grid; place-items: center; padding: 20px; border-radius: 12px; overflow: hidden; }
+.art-fma { background: linear-gradient(155deg, #275a67, #11242b); }
+.display { width: 100%; padding: 12px 8px; background: #080f13; border: 1px solid #668393; border-radius: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; text-align: center; font: 600 clamp(9px, 2vw, 15px) ui-monospace, monospace; }
+.display span { padding: 8px 2px; background: #142029; color: #5aeb95; }
+.display span:nth-child(-n+3) { color: #acbfc9; background: transparent; padding: 2px; font-size: .8em; }
+.art-overhead { background: linear-gradient(145deg, #48545c, #1c2a30); }
+.panel { width: min(100%, 330px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 6px; background: #10191e; border: 1px solid #72818b; border-radius: 8px; }
+.panel div { padding: 8px 2px; text-align: center; background: #27383f; border: 1px solid #576872; border-radius: 3px; }
+.panel small { display: block; font: 600 clamp(6px, 1.2vw, 9px) ui-monospace, monospace; white-space: nowrap; }
+.panel span { display: inline-block; width: 6px; height: 11px; margin: 6px 3px 0; border-radius: 2px; background: linear-gradient(#d4d8db, #819198 65%, #151c20 66%); }
+</style>
+</head>
+<body>
+<main>
+<p><a href="./index.html" style="color:#70d9ef">← Ground Training Tool</a></p>
+<h1>Overhead Panel Puzzle</h1>
+<p class="status">Coming soon</p>
+</main>
+</body>
+</html>
