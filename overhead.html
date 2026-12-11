@@ -71,12 +71,18 @@ h2 { margin: 0 0 8px; font-size: .9rem; }
 #seam.valid { background: #52f296; }
 .main-menu-link { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 10px; border: 1px solid currentColor; border-radius: 7px; color: #82e0ee; font-weight: 600; text-decoration: none; }
 .main-menu-link:hover { text-decoration: underline; }
+.completion { width: min(440px, calc(100vw - 24px)); padding: 24px; color: #edf4f8; }
+.completion h2 { font-size: 1.5rem; }
+.completion-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.completion-actions a, .completion-actions button { padding: 10px 12px; border: 1px solid #74939e; border-radius: 8px; font: 600 1rem system-ui; cursor: pointer; }
+.completion-actions a { background: #82e0ee; color: #10202a; text-decoration: none; }
+.completion-actions button { background: #182833; color: #edf4f8; }
 </style>
 </head>
 <body>
 <main>
 <a class="main-menu-link" href="./index.html" onclick="return window.confirm('Are you sure you want to exit to the main menu?');">← Main Menu</a>
-<h1>Overhead Panel Puzzle <small class="puzzle-version">(commit 3)</small></h1>
+<h1>Overhead Panel Puzzle <small class="puzzle-version">(commit 4)</small></h1>
 <p>Drag pieces onto the board. Green edges snap together. Drag any connected piece to move its whole group.</p>
 <div class="toolbar">
     <button type="button" id="start">Start the puzzle</button>
@@ -106,7 +112,15 @@ h2 { margin: 0 0 8px; font-size: .9rem; }
         </button>
     </div>
 </dialog>
-<script type="module" src="./puzzle.js?v=2"></script>
+<dialog class="preview completion" id="puzzle-complete" aria-labelledby="completion-title" aria-describedby="completion-description">
+    <h2 id="completion-title">Congratulations! 🎉</h2>
+    <p id="completion-description">You’ve assembled the entire overhead panel.<br>Would you like to continue to Preflight Practice?</p>
+    <form method="dialog" class="completion-actions">
+        <a href="./preflight-overhead.html">Start Preflight Practice</a>
+        <button type="submit" autofocus>Stay Here</button>
+    </form>
+</dialog>
+<script type="module" src="./puzzle.js?v=3"></script>
 </body>
 </html>
 
