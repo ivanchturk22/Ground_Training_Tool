@@ -61,6 +61,11 @@ h2 { margin: 0 0 8px; font-size: .9rem; }
 .board { position: absolute; inset: 0; background: #101d25; outline: 1px solid #546773; border-radius: 10px; touch-action: pinch-zoom; user-select: none; }
 .group { position: absolute; inset: 0; pointer-events: none; }
 .group img { position: absolute; pointer-events: auto; cursor: grab; touch-action: pinch-zoom; }
+.group img[data-piece="26"] {
+    object-fit: contain;
+    object-position: top;
+    background: #54555a;
+}
 .group.dragging { z-index: 2; }
 .group.dragging img { pointer-events: none; }
 #seam { position: absolute; z-index: 3; pointer-events: none; border-radius: 3px; background: #ff535e; box-shadow: 0 0 5px #111; }
