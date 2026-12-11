@@ -1,4 +1,4 @@
-import { panel, lamps } from "./preflight-data.js?v=3";
+import { panel, lamps } from "./preflight-data.js?v=4";
 
 const surface = document.querySelector("#panel");
 const canvas = surface.querySelector("canvas");
