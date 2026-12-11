@@ -1,4 +1,4 @@
-import { pieces } from "./puzzle-pieces.js";
+import { pieces } from "./puzzle-pieces.js?v=2";
 
 const WIDTH = 3700;
 const HEIGHT = 5400;
