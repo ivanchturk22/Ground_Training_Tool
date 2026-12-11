@@ -111,11 +111,20 @@ function prepareFixedAltnLabels() {
     }
 }
 
+// The original All Lights On artwork preserves the seams between LE indicators.
+function drawLeadingEdgeDevices() {
+    const image = artwork.get("panel-840.webp");
+    for (const x of [68, 347]) {
+        context.drawImage(image, x, 121, 191, 160, x + 16, 961, 191, 160);
+    }
+}
+
 function draw() {
     context.clearRect(0, 0, canvas.width, canvas.height);
     for (const strip of panel) {
         context.drawImage(artwork.get(strip.file), 0, strip.y);
     }
+    drawLeadingEdgeDevices();
     for (const label of fixedAltnLabels) {
         context.drawImage(label.image, label.x, label.y);
     }
@@ -246,6 +255,7 @@ document.querySelector("#zoom").addEventListener("change", event => {
 
 try {
     const files = new Set(panel.map(strip => strip.file));
+    files.add("panel-840.webp");
     for (const lamp of lamps) {
         for (const [file] of Object.values(lamp.patches)) files.add(file);
     }
