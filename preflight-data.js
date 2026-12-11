@@ -136,10 +136,6 @@ export const lamps = [
     {"id": "14:154", "x": 1835, "y": 1135, "w": 107, "h": 55, "expected": "off", "fuel": false, "patches": {"off": ["lamps-2.webp", 840, 72]}},
     {"id": "14:155", "x": 2379, "y": 723, "w": 107, "h": 55, "expected": "bright", "fuel": false, "patches": {"off": ["lamps-2.webp", 0, 144]}},
     {"id": "14:156", "x": 1705, "y": 617, "w": 107, "h": 55, "expected": "off", "fuel": false, "patches": {"off": ["lamps-2.webp", 120, 144]}},
-    {"id": "14:157", "x": 1705, "y": 781, "w": 91, "h": 40, "expected": "off", "fuel": false, "patches": {"off": ["lamps-2.webp", 240, 144]}},
-    {"id": "14:158", "x": 1836, "y": 785, "w": 91, "h": 40, "expected": "off", "fuel": false, "patches": {"off": ["lamps-2.webp", 360, 144]}},
-    {"id": "14:159", "x": 1705, "y": 821, "w": 91, "h": 40, "expected": "off", "fuel": false, "patches": {"off": ["lamps-2.webp", 480, 144]}},
-    {"id": "14:160", "x": 1836, "y": 825, "w": 91, "h": 40, "expected": "off", "fuel": false, "patches": {"off": ["lamps-2.webp", 600, 144]}},
     {"id": "14:161", "x": 1569, "y": 737, "w": 107, "h": 55, "expected": "off", "fuel": false, "patches": {"off": ["lamps-2.webp", 720, 144]}},
     {"id": "14:162", "x": 681, "y": 901, "w": 107, "h": 55, "expected": "bright", "fuel": false, "patches": {"off": ["lamps-2.webp", 840, 144]}},
     {"id": "14:163", "x": 86, "y": 1747, "w": 107, "h": 55, "expected": "bright", "fuel": false, "patches": {"off": ["lamps-2.webp", 0, 216]}},
@@ -182,4 +178,34 @@ export const lamps = [
     {"id": "LE-2015:3-15", "x": 153, "y": 1049, "w": 25, "h": 30, "expected": "off", "fuel": false, "patches": {"off": ["lamps-3.webp", 600, 0]}, "bank": "left"},
     {"id": "LE-2015:3-16", "x": 181, "y": 1058, "w": 25, "h": 31, "expected": "off", "fuel": false, "patches": {"off": ["lamps-3.webp", 720, 0]}, "bank": "left"},
     {"id": "fuel-crossfeed", "x": 258, "y": 3221, "w": 105, "h": 54, "expected": "off", "fuel": true, "patches": {"dim": ["lamps-3.webp", 0, 72]}}
+];
+
+
+export const fixedAltnLabels = [
+    {
+        "x": 1705,
+        "y": 821,
+        "w": 91,
+        "h": 40,
+        "patches": {
+            "off": [
+                "lamps-2.webp",
+                480,
+                144
+            ]
+        }
+    },
+    {
+        "x": 1836,
+        "y": 825,
+        "w": 91,
+        "h": 40,
+        "patches": {
+            "off": [
+                "lamps-2.webp",
+                600,
+                144
+            ]
+        }
+    }
 ];

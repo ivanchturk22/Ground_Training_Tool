@@ -71,11 +71,13 @@ h2 { margin: 0 0 8px; font-size: .9rem; }
 .group.dragging img { pointer-events: none; }
 #seam { position: absolute; z-index: 3; pointer-events: none; border-radius: 3px; background: #ff535e; box-shadow: 0 0 5px #111; }
 #seam.valid { background: #52f296; }
+.main-menu-link { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 10px; border: 1px solid currentColor; border-radius: 7px; color: #82e0ee; font-weight: 600; text-decoration: none; }
+.main-menu-link:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 <main>
-<a href="./index.html">← Ground Training Tool</a>
+<a class="main-menu-link" href="./index.html">← Main Menu</a>
 <h1>Overhead Panel Puzzle <small class="puzzle-version">(commit 2)</small></h1>
 <p>Drag pieces onto the board. Green edges snap together. Drag any connected piece to move its whole group.</p>
 <div class="toolbar">
@@ -109,3 +111,4 @@ h2 { margin: 0 0 8px; font-size: .9rem; }
 <script type="module" src="./puzzle.js?v=2"></script>
 </body>
 </html>
+

@@ -1,4 +1,4 @@
-import { panel, lamps } from "./preflight-data.js?v=4";
+import { panel, fixedAltnLabels, lamps } from "./preflight-data.js?v=5";
 
 const surface = document.querySelector("#panel");
 const canvas = surface.querySelector("canvas");
@@ -8,7 +8,7 @@ const reset = document.querySelector("#reset");
 const result = document.querySelector("#result");
 const menu = document.querySelector("#fuel-options");
 const menuTitle = document.querySelector("#fuel-title");
-const fuelCycle = ["off", "dim", "bright"];
+const fuelCycle = ["bright", "dim", "off"];
 const lightNames = {
     "14:55": "Left forward overwing", "14:77": "Right forward overwing",
     "14:53": "Left aft overwing", "14:75": "Right aft overwing",
@@ -88,10 +88,36 @@ function prepareCrossfeedArtwork() {
     }
 }
 
+function prepareFixedAltnLabels() {
+    for (const label of fixedAltnLabels) {
+        const { w, h, patches } = label;
+        const [file, x, y] = patches.off;
+        const image = document.createElement("canvas");
+        image.width = w;
+        image.height = h;
+        const paint = image.getContext("2d");
+        paint.drawImage(artwork.get(file), x, y, w, h, 0, 0, w, h);
+
+        // Tint down the inactive orange lettering while preserving the cover texture.
+        const pixels = paint.getImageData(0, 0, w, h);
+        for (let i = 0; i < pixels.data.length; i += 4) {
+            const orange = pixels.data[i] - pixels.data[i + 2];
+            const correction = Math.max(0, orange - 2);
+            pixels.data[i] -= correction;
+            pixels.data[i + 1] -= Math.floor(correction / 2);
+        }
+        paint.putImageData(pixels, 0, 0);
+        label.image = image;
+    }
+}
+
 function draw() {
     context.clearRect(0, 0, canvas.width, canvas.height);
     for (const strip of panel) {
         context.drawImage(artwork.get(strip.file), 0, strip.y);
+    }
+    for (const label of fixedAltnLabels) {
+        context.drawImage(label.image, label.x, label.y);
     }
     for (const lamp of lamps) {
         const patch = lamp.patches[lamp.state];
@@ -116,7 +142,7 @@ function updateFeedback() {
 function setState(lamp, state) {
     lamp.state = state;
     for (const member of lamp.members ?? []) member.state = state;
-    lamp.pristine = false;
+
     draw();
     updateFeedback();
 }
@@ -179,7 +205,6 @@ function addLamp(lamp, i) {
     lamp.number = i + 1;
     lamp.button = button;
     lamp.state = "bright";
-    lamp.pristine = true;
     Object.assign(button.style, {
         left: `${lamp.x / canvas.width * 100}%`,
         top: `${lamp.y / canvas.height * 100}%`,
@@ -191,7 +216,7 @@ function addLamp(lamp, i) {
         if (suppress?.(event)) return;
         let next = lamp.state === "bright" ? "off" : "bright";
         if (lamp.fuel) {
-            next = lamp.pristine ? "dim" : fuelCycle[(fuelCycle.indexOf(lamp.state) + 1) % fuelCycle.length];
+            next = fuelCycle[(fuelCycle.indexOf(lamp.state) + 1) % fuelCycle.length];
         }
         setState(lamp, next);
     });
@@ -211,7 +236,6 @@ reset.addEventListener("click", () => {
     for (const lamp of lamps) lamp.state = "bright";
     for (const lamp of controls) {
         lamp.state = "bright";
-        lamp.pristine = true;
     }
     draw();
     updateFeedback();
@@ -225,7 +249,9 @@ try {
     for (const lamp of lamps) {
         for (const [file] of Object.values(lamp.patches)) files.add(file);
     }
+    for (const label of fixedAltnLabels) files.add(label.patches.off[0]);
     await Promise.all([...files].map(loadImage));
+    prepareFixedAltnLabels();
     prepareCrossfeedArtwork();
     for (const lamp of lamps) lamp.state = "bright";
     controls.forEach(addLamp);
@@ -235,3 +261,4 @@ try {
 } catch {
     result.textContent = "Panel artwork could not load. Reload to try again.";
 }
+

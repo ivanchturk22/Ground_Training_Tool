@@ -29,11 +29,13 @@ dialog::backdrop { background: rgb(5 11 16 / 62%); }
 dialog h2 { margin: 0 0 10px; font-size: 1.1rem; }
 dialog form { display: flex; flex-wrap: wrap; gap: 8px; }
 dialog button.active { border-color: #82e0ee; }
+.main-menu-link { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 10px; border: 1px solid currentColor; border-radius: 7px; color: #82e0ee; font-weight: 600; text-decoration: none; }
+.main-menu-link:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 <main>
-<a href="./index.html">← Ground Training Tool</a>
+<a class="main-menu-link" href="./index.html">← Main Menu</a>
 <h1>Overhead Panel Preflight Setup</h1>
 <p>Set the indicator lights for preflight. Press and hold a blue fuel light to choose its state.</p>
 <div class="controls">
@@ -63,6 +65,7 @@ dialog button.active { border-color: #82e0ee; }
         <button value="">Close</button>
     </form>
 </dialog>
-<script type="module" src="./preflight-overhead.js?v=4"></script>
+<script type="module" src="./preflight-overhead.js?v=5"></script>
 </body>
 </html>
+
