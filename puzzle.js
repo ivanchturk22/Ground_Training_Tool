@@ -2,6 +2,7 @@ import { pieces } from "./puzzle-pieces.js";
 
 const WIDTH = 3700;
 const HEIGHT = 5400;
+const MAX_PIECE_WIDTH = Math.max(...pieces.map(piece => piece.w));
 const SEAM_TOLERANCE = 36;
 const tray = document.querySelector("#pieces");
 const board = document.querySelector("#board");
@@ -40,6 +41,8 @@ function begin() {
     for (const piece of shuffled(pieces)) {
         const slot = document.createElement("div");
         slot.className = "slot";
+        slot.style.setProperty("--piece-width", `${piece.w / MAX_PIECE_WIDTH * 100}cqw`);
+        slot.style.setProperty("--piece-ratio", `${piece.w} / ${piece.h}`);
         const tile = document.createElement("button");
         tile.type = "button";
         tile.className = "tile";
