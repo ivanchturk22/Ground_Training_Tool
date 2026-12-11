@@ -63,9 +63,7 @@ h2 { margin: 0 0 8px; font-size: .9rem; }
 .group { position: absolute; inset: 0; pointer-events: none; }
 .group img { position: absolute; pointer-events: auto; cursor: grab; touch-action: pinch-zoom; }
 .group img[data-piece="26"] {
-    object-fit: contain;
-    object-position: top;
-    background: #54555a;
+    object-fit: fill;
 }
 .group.dragging { z-index: 2; }
 .group.dragging img { pointer-events: none; }
@@ -76,7 +74,7 @@ h2 { margin: 0 0 8px; font-size: .9rem; }
 <body>
 <main>
 <a href="./index.html">← Ground Training Tool</a>
-<h1>Overhead Panel Puzzle <small class="puzzle-version">(commit 2)</small></h1>
+<h1>Overhead Panel Puzzle <small class="puzzle-version">(commit 3)</small></h1>
 <p>Drag pieces onto the board. Green edges snap together. Drag any connected piece to move its whole group.</p>
 <div class="toolbar">
     <button type="button" id="start">Start the puzzle</button>
