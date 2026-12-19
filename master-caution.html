@@ -31,8 +31,10 @@ button:disabled { opacity: .55; cursor: default; }
 .viewport { overflow: auto; max-height: 72dvh; border: 1px solid #455b69; border-radius: 8px; }
 canvas { display: block; width: 100%; height: auto; margin-inline: auto; }
 .viewport[data-view="full"] canvas { width: min(100%, 45dvh); }
-#reset-hint { margin: 0 0 10px; color: #ffcc77; }
-#reset-hint:empty { margin: 0; }
+.reset-dialog { box-sizing: border-box; width: min(844px, calc(100vw - 28px)); max-width: none; padding: clamp(16px, 4vw, 26px); border: 1px solid #747a80; border-radius: 8px; background: #383c40; color: #ffbb45; text-align: center; }
+.reset-dialog::backdrop { background: rgb(0 0 0 / 30%); }
+.reset-dialog p { margin: 0 0 16px; font-weight: 700; }
+.reset-dialog button { min-width: 80px; background: #4b5055; border-color: #818991; color: #fff; }
 </style>
 </head>
 <body>
@@ -45,7 +47,6 @@ canvas { display: block; width: 100%; height: auto; margin-inline: auto; }
     <select id="zoom"><option value="full">Show Full Panel</option><option value="width">Fit to Width</option></select>
     <p id="status" role="status">Loading panel…</p>
 </div>
-<p id="reset-hint" role="alert"></p>
 <div class="viewport" data-view="full"><canvas id="panel" width="2712" height="4282" aria-label="737 overhead panel"></canvas></div>
 <div class="deck">
     <div class="side">
@@ -62,6 +63,10 @@ canvas { display: block; width: 100%; height: auto; margin-inline: auto; }
     </div>
 </div>
 </main>
-<script type="module" src="./master-caution.js?v=3"></script>
+<dialog class="reset-dialog" id="reset-dialog" aria-label="Reset Master Caution" aria-describedby="reset-message">
+    <p id="reset-message">After identifying the alert, reset MASTER CAUTION to re-arm the system for the next alert.</p>
+    <form method="dialog"><button type="submit" autofocus>OK</button></form>
+</dialog>
+<script type="module" src="./master-caution.js?v=4"></script>
 </body>
 </html>

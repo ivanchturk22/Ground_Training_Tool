@@ -176,7 +176,7 @@ const panel = document.querySelector("#panel");
 const context = panel.getContext("2d");
 const start = document.querySelector("#advance");
 const status = document.querySelector("#status");
-const resetHint = document.querySelector("#reset-hint");
+const resetDialog = document.querySelector("#reset-dialog");
 const cautions = document.querySelectorAll(".caution");
 const recalls = document.querySelectorAll(".recall");
 const annunciators = document.querySelectorAll(".legend span");
@@ -228,7 +228,7 @@ function render() {
 
 function nextScenario() {
     if (cautionActive) {
-        resetHint.textContent = "After identifying the alert, reset MASTER CAUTION to re-arm the system for the next alert.";
+        if (!resetDialog.open) resetDialog.showModal();
         return;
     }
     if (index === round.length - 1) {
@@ -249,7 +249,6 @@ function nextScenario() {
 start.addEventListener("click", nextScenario);
 for (const button of cautions) button.addEventListener("click", () => {
     cautionActive = false;
-    resetHint.textContent = "";
     render();
 });
 for (const button of recalls) button.addEventListener("click", () => {
