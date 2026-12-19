@@ -167,6 +167,10 @@ const lamps = [
     {"x":258,"y":3220,"w":105,"h":54,"off":["lamps-3.webp",120,72]}
 ];
 
+// Source rectangles in the flight controls atlas and destinations on the overhead.
+const flightControlsFile = "master-caution-flight-controls.webp";
+const flightControls = [[0, 0, 102, 102, 717, 1073], [105, 0, 102, 102, 998, 1073], [0, 103, 64, 108, 224, 3500], [82, 103, 64, 108, 326, 3500], [164, 103, 64, 108, 86, 3715], [246, 103, 64, 108, 190, 3717], [328, 103, 64, 108, 368, 3713], [410, 103, 64, 108, 475, 3712], [210, 0, 82, 94, 917, 2365], [294, 0, 82, 94, 1044, 2365], [0, 227, 56, 62, 1253, 3171], [59, 227, 56, 62, 1399, 3171], [118, 227, 56, 62, 1480, 4009], [177, 227, 56, 62, 2111, 4009], [236, 227, 56, 62, 2354, 4014], [295, 227, 56, 62, 2445, 4014], [499, 0, 151, 39, 2226, 3282], [499, 42, 151, 41, 2226, 3501], [0, 292, 457, 58, 680, 363]];
+
 const scenarios = lamps.filter(lamp => lamp.system);
 const panel = document.querySelector("#panel");
 const context = panel.getContext("2d");
@@ -187,6 +191,10 @@ let artwork;
 function paintBlank() {
     const paint = blank.getContext("2d");
     for (const { file, y } of strips) paint.drawImage(artwork.get(file), 0, y);
+    const controls = artwork.get(flightControlsFile);
+    for (const [sx, sy, w, h, x, y] of flightControls) {
+        paint.drawImage(controls, sx, sy, w, h, x, y, w, h);
+    }
     for (const { x, y, w, h, off: [file, sx, sy] } of lamps) {
         paint.drawImage(artwork.get(file), sx, sy, w, h, x, y, w, h);
     }
@@ -248,6 +256,7 @@ document.querySelector("#zoom").addEventListener("change", event => {
 
 try {
     const files = new Set([...strips.map(strip => strip.file), ...lamps.map(lamp => lamp.off[0])]);
+    files.add(flightControlsFile);
     artwork = new Map(await Promise.all([...files].map(async file => {
         const image = new Image();
         image.src = `./preflight-assets/${file}`;

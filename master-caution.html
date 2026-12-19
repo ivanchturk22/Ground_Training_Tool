@@ -17,15 +17,17 @@ button:disabled { opacity: .55; cursor: default; }
 .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
 #advance { background: #82e0ee; color: #10202a; font-weight: 700; }
 #status { margin: 0; color: #bdd1da; }
-.deck { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-.side { display: flex; flex-direction: column; gap: 4px; background: #080d10; padding: 5px; border-radius: 6px; }
-.caution { color: #b6a185; background: #2b231b; font-weight: 700; line-height: 1.15; }
-.caution small { display: block; font-size: .65rem; }
-.recall { padding: 3px; }
+.deck { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(8px, 2.5vw, 24px); margin-top: 12px; }
+.side { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 5px; min-width: 0; }
+.side-right { grid-template-columns: minmax(0, 1fr) auto; }
+.caution { width: clamp(49px, 13vw, 92px); aspect-ratio: 1; padding: 2px; color: #b6a185; background: #2b231b; font-size: clamp(.53rem, 1.6vw, .85rem); font-weight: 700; line-height: 1.15; }
+.caution small { display: block; font-size: .71em; margin-top: 4px; }
+.recall { padding: 3px; min-width: 0; background: #060b0e; }
 .legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
-.legend span { font-size: clamp(.61rem, 2vw, .84rem); font-weight: 700; line-height: 1.2; padding: 4px 0; color: #b6a185; background: #2b231b; white-space: nowrap; }
+.legend span { display: grid; place-items: center; min-height: 28px; padding: 3px 1px; border: 1px solid #353c40; border-radius: 3px; font-size: clamp(.48rem, 1.55vw, .84rem); font-weight: 700; line-height: 1.12; color: #777f84; background: #111518; overflow-wrap: anywhere; }
 .recall small { display: block; margin-top: 3px; }
-.caution.is-lit, .legend .is-lit, .deck:has(.recall:not(:disabled):active) .legend span { background: #ffbb45; color: #281a04; }
+.caution.is-lit { background: #ffbb45; color: #281a04; }
+.legend .is-lit, .deck:has(.recall:not(:disabled):active) .legend span { color: #ffbb45; }
 .viewport { overflow: auto; max-height: 72dvh; border: 1px solid #455b69; border-radius: 8px; }
 canvas { display: block; width: var(--zoom, 100%); height: auto; }
 </style>
@@ -40,22 +42,22 @@ canvas { display: block; width: var(--zoom, 100%); height: auto; }
     <select id="zoom"><option>100%</option><option>150%</option><option>200%</option><option>300%</option></select>
     <p id="status" role="status">Loading panel…</p>
 </div>
+<div class="viewport"><canvas id="panel" width="2712" height="4282" aria-label="737 overhead panel"></canvas></div>
 <div class="deck">
     <div class="side">
-        <button type="button" class="caution" disabled>MASTER CAUTION<small>PUSH TO RESET</small></button>
+        <button type="button" class="caution" disabled>MASTER<br>CAUTION<small>PUSH TO RESET</small></button>
         <button type="button" class="recall" aria-label="Left system annunciators, Recall" disabled>
-            <span class="legend"><span>FLT CONT</span><span>ELEC</span><span>IRS</span><span>APU</span><span>FUEL</span><span>OVHT/DET</span></span><small>RECALL</small>
+            <span class="legend"><span>FLT CONT</span><span>ELEC</span><span>IRS</span><span>APU</span><span>FUEL</span><span>OVHT/DET</span></span>
         </button>
     </div>
-    <div class="side">
-        <button type="button" class="caution" disabled>MASTER CAUTION<small>PUSH TO RESET</small></button>
+    <div class="side side-right">
         <button type="button" class="recall" aria-label="Right system annunciators, Recall" disabled>
-            <span class="legend"><span>ANTI-ICE</span><span>ENG</span><span>HYD</span><span>OVERHEAD</span><span>DOORS</span><span>AIR COND</span></span><small>RECALL</small>
+            <span class="legend"><span>ANTI-ICE</span><span>ENG</span><span>HYD</span><span>OVERHEAD</span><span>DOORS</span><span>AIR COND</span></span>
         </button>
+        <button type="button" class="caution" disabled>MASTER<br>CAUTION<small>PUSH TO RESET</small></button>
     </div>
 </div>
-<div class="viewport"><canvas id="panel" width="2712" height="4282" aria-label="737 overhead panel"></canvas></div>
 </main>
-<script type="module" src="./master-caution.js"></script>
+<script type="module" src="./master-caution.js?v=2"></script>
 </body>
 </html>
