@@ -35,6 +35,10 @@ canvas { display: block; width: 100%; height: auto; margin-inline: auto; }
 .reset-dialog::backdrop { background: rgb(0 0 0 / 30%); }
 .reset-dialog p { margin: 0 0 16px; font-weight: 700; }
 .reset-dialog button { min-width: 80px; background: #4b5055; border-color: #818991; color: #fff; }
+.room-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.room-tools [hidden] { display: none; }
+#invite-link { min-width: 0; width: min(100%, 370px); padding: 8px; font: inherit; }
+#room-status { margin: 0; color: #bdd1da; }
 </style>
 </head>
 <body>
@@ -46,6 +50,13 @@ canvas { display: block; width: 100%; height: auto; margin-inline: auto; }
     <label for="zoom">Zoom</label>
     <select id="zoom"><option value="full">Show Full Panel</option><option value="width">Fit to Width</option></select>
     <p id="status" role="status">Loading panel…</p>
+</div>
+<div class="room-tools">
+    <button id="create-room" type="button" disabled>Create Session</button>
+    <input id="invite-link" type="url" aria-label="Participant invite link" readonly hidden>
+    <button id="copy-invite" type="button" hidden>Copy Link</button>
+    <a id="solo-link" href="./master-caution.html" hidden>Solo Practice</a>
+    <p id="room-status" role="status"></p>
 </div>
 <div class="viewport" data-view="full"><canvas id="panel" width="2712" height="4282" aria-label="737 overhead panel"></canvas></div>
 <div class="deck">
@@ -67,6 +78,6 @@ canvas { display: block; width: 100%; height: auto; margin-inline: auto; }
     <p id="reset-message">After identifying the alert, reset MASTER CAUTION to re-arm the system for the next alert.</p>
     <form method="dialog"><button type="submit" autofocus>OK</button></form>
 </dialog>
-<script type="module" src="./master-caution.js?v=5"></script>
+<script type="module" src="./master-caution.js?v=6"></script>
 </body>
 </html>

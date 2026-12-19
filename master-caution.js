@@ -1,3 +1,5 @@
+import { linkedRoom, inviteLink, savedHostKey, rememberHostKey, roomRequest } from "./master-caution-room.js";
+
 // Coordinates match the original 2712 × 4282 artwork in preflight-assets.
 const strips = [{"file":"panel-0.webp","y":0,"h":420},{"file":"panel-420.webp","y":420,"h":420},{"file":"panel-840.webp","y":840,"h":420},{"file":"panel-1260.webp","y":1260,"h":420},{"file":"panel-1680.webp","y":1680,"h":420},{"file":"panel-2100.webp","y":2100,"h":420},{"file":"panel-2520.webp","y":2520,"h":210},{"file":"panel-2730.webp","y":2730,"h":210},{"file":"panel-2940.webp","y":2940,"h":210},{"file":"panel-3150.webp","y":3150,"h":210},{"file":"panel-3360.webp","y":3360,"h":420},{"file":"panel-3780.webp","y":3780,"h":420},{"file":"panel-4200.webp","y":4200,"h":82}];
 const lamps = [
@@ -274,6 +276,13 @@ const resetDialog = document.querySelector("#reset-dialog");
 const cautions = document.querySelectorAll(".caution");
 const recalls = document.querySelectorAll(".recall");
 const annunciators = document.querySelectorAll(".legend span");
+const createRoom = document.querySelector("#create-room");
+const invite = document.querySelector("#invite-link");
+const copyInvite = document.querySelector("#copy-invite");
+const soloLink = document.querySelector("#solo-link");
+const roomStatus = document.querySelector("#room-status");
+const roomId = linkedRoom();
+const guest = Boolean(roomId && !savedHostKey(roomId));
 const blank = document.createElement("canvas");
 blank.width = panel.width;
 blank.height = panel.height;
@@ -282,6 +291,8 @@ let round = [];
 let index = -1;
 let cautionActive = false;
 let artwork;
+let room = null;
+let busy = false;
 
 function paintBlank() {
     const paint = blank.getContext("2d");
@@ -320,12 +331,14 @@ function render() {
         context.restore();
     }
     panel.setAttribute("aria-label", scenario ? `737 overhead panel. Illuminated: ${scenario.label}` : "737 overhead panel");
+    start.disabled = guest || busy || (roomId && !room);
+    createRoom.disabled = busy || Boolean(room) || Boolean(roomId);
     for (const button of cautions) {
-        button.disabled = !scenario;
+        button.disabled = !scenario || guest || busy || (roomId && !room);
         button.classList.toggle("is-lit", cautionActive);
         button.setAttribute("aria-label", `Master Caution, ${cautionActive ? "illuminated" : "off"}. Push to reset.`);
     }
-    for (const button of recalls) button.disabled = !scenario;
+    for (const button of recalls) button.disabled = !scenario || guest || busy || (roomId && !room);
     for (const indicator of annunciators) {
         indicator.classList.toggle("is-lit", cautionActive && indicator.textContent === scenario?.system);
     }
@@ -346,20 +359,131 @@ function nextScenario() {
     }
     index++;
     cautionActive = true;
-    start.textContent = index === round.length - 1 ? "New round" : "Next";
-    status.textContent = `Scenario ${index + 1} of ${round.length}`;
+    updateProgress();
+    return true;
+}
+
+function updateProgress() {
+    start.textContent = index < 0 ? "Start" : index === round.length - 1 ? "New round" : "Next";
+    status.textContent = index < 0 ? "Find the illuminated light on the overhead panel." : `Scenario ${index + 1} of ${round.length}`;
+}
+
+function snapshot() {
+    return { order: round.map(scenario => scenarios.indexOf(scenario)), index, active: cautionActive };
+}
+
+function applyState(state) {
+    if (state.order.some(i => !scenarios[i])) throw new Error("scenario version");
+    round = state.order.map(i => scenarios[i]);
+    index = state.index;
+    cautionActive = state.active;
+    updateProgress();
     render();
 }
 
-start.addEventListener("click", nextScenario);
-for (const button of cautions) button.addEventListener("click", () => {
+async function changeScenario(change) {
+    if (guest || busy || (roomId && !room)) return;
+    const before = snapshot();
+    if (!change()) return;
+    if (!room) {
+        render();
+        return;
+    }
+    busy = true;
+    render();
+    let state = before;
+    try {
+        const updated = await roomRequest("write", { ...room, state: snapshot() });
+        room.revision = updated.revision;
+        state = updated.state;
+        roomStatus.textContent = "Hosting a shared session.";
+    } catch {
+        roomStatus.textContent = "Could not send the change. Try again.";
+        try {
+            const current = await roomRequest("read", room);
+            room.revision = current.revision;
+            state = current.state;
+        } catch {
+            // Keep the last confirmed state while the connection recovers.
+        }
+    } finally {
+        busy = false;
+        applyState(state);
+    }
+}
+
+start.addEventListener("click", () => changeScenario(nextScenario));
+for (const button of cautions) button.addEventListener("click", () => changeScenario(() => {
+    if (!cautionActive) return false;
     cautionActive = false;
-    render();
-});
-for (const button of recalls) button.addEventListener("click", () => {
+    return true;
+}));
+for (const button of recalls) button.addEventListener("click", () => changeScenario(() => {
+    if (cautionActive) return false;
     cautionActive = true;
+    return true;
+}));
+
+function showRoom() {
+    createRoom.hidden = true;
+    soloLink.hidden = false;
+    if (guest) return;
+    invite.value = inviteLink(room.id);
+    invite.hidden = false;
+    copyInvite.hidden = false;
+}
+
+createRoom.addEventListener("click", async () => {
+    if (room || roomId || busy) return;
+    busy = true;
     render();
+    roomStatus.textContent = "Creating session…";
+    try {
+        const key = crypto.randomUUID();
+        const opened = await roomRequest("create", { key, state: snapshot() });
+        room = { id: opened.id, key, revision: opened.revision };
+        rememberHostKey(room.id, key);
+        history.replaceState(null, "", inviteLink(room.id));
+        showRoom();
+        roomStatus.textContent = "Hosting a shared session.";
+    } catch {
+        roomStatus.textContent = "Could not create a session. Try again later.";
+    } finally {
+        busy = false;
+        render();
+    }
 });
+copyInvite.addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText(invite.value);
+        roomStatus.textContent = "Participant link copied.";
+    } catch {
+        invite.select();
+        roomStatus.textContent = "Copy the selected link to invite participants.";
+    }
+});
+
+async function readRoom() {
+    try {
+        const current = await roomRequest("read", { id: roomId });
+        const changed = room?.revision !== current.revision;
+        if (!room) {
+            room = { id: roomId, key: savedHostKey(roomId), revision: current.revision };
+            showRoom();
+        }
+        if (changed) applyState(current.state);
+        room.revision = current.revision;
+        roomStatus.textContent = guest ? "Watching a shared session." : "Hosting a shared session.";
+    } catch (error) {
+        soloLink.hidden = false;
+        roomStatus.textContent = error.message === "unavailable"
+            ? "This session is unavailable or has expired." : "Connecting to the shared session…";
+        if (error.message === "unavailable") return;
+        setTimeout(readRoom, 3000);
+        return;
+    }
+    if (guest) setTimeout(readRoom, 1500);
+}
 document.querySelector("#zoom").addEventListener("change", event => {
     panel.parentElement.dataset.view = event.target.value;
 });
@@ -375,8 +499,11 @@ try {
     })));
     paintBlank();
     render();
-    start.disabled = false;
-    status.textContent = "Find the illuminated light on the overhead panel.";
+    updateProgress();
+    if (roomId) {
+        roomStatus.textContent = "Connecting to the shared session…";
+        void readRoom();
+    }
 } catch {
     status.textContent = "Panel artwork could not load. Reload to try again.";
 }
