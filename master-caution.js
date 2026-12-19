@@ -18,18 +18,18 @@ const lamps = [
     {"x":1687,"y":2915,"w":107,"h":55,"off":["lamps-0.webp",120,144]},
     {"x":2290,"y":3137,"w":107,"h":55,"off":["lamps-0.webp",240,144]},
     {"x":1687,"y":2860,"w":107,"h":55,"off":["lamps-0.webp",360,144]},
-    {"x":1685,"y":2805,"w":107,"h":55,"off":["lamps-0.webp",480,144],"system":"DOORS","label":"FWD ENTRY"},
+    {"x":1685,"y":2805,"w":107,"h":55,"off":["lamps-0.webp",480,144]},
     {"x":1685,"y":2970,"w":107,"h":55,"off":["lamps-0.webp",600,144]},
     {"x":1664,"y":2574,"w":107,"h":55,"off":["lamps-0.webp",720,144]},
     {"x":1662,"y":2516,"w":107,"h":55,"off":["lamps-0.webp",840,144]},
-    {"x":1555,"y":2574,"w":107,"h":55,"off":["lamps-0.webp",0,216],"system":"HYD","label":"ENG 1 pump LOW PRESSURE"},
+    {"x":1555,"y":2574,"w":107,"h":55,"off":["lamps-0.webp",0,216]},
     {"x":439,"y":3219,"w":107,"h":55,"off":["lamps-0.webp",240,216]},
     {"x":1941,"y":790,"w":107,"h":55,"off":["lamps-0.webp",360,216]},
     {"x":1552,"y":792,"w":107,"h":55,"off":["lamps-0.webp",480,216]},
     {"x":1552,"y":1260,"w":107,"h":55,"off":["lamps-0.webp",600,216]},
     {"x":1674,"y":1260,"w":107,"h":55,"off":["lamps-0.webp",720,216]},
     {"x":1614,"y":1328,"w":107,"h":55,"off":["lamps-0.webp",840,216]},
-    {"x":665,"y":956,"w":107,"h":55,"off":["lamps-0.webp",0,288],"system":"IRS","label":"Left IRS FAULT"},
+    {"x":665,"y":956,"w":107,"h":55,"off":["lamps-0.webp",0,288]},
     {"x":407,"y":1546,"w":107,"h":55,"off":["lamps-0.webp",120,288]},
     {"x":407,"y":1603,"w":107,"h":55,"off":["lamps-0.webp",240,288]},
     {"x":942,"y":956,"w":107,"h":55,"off":["lamps-0.webp",360,288]},
@@ -46,20 +46,20 @@ const lamps = [
     {"x":1818,"y":2574,"w":107,"h":55,"off":["lamps-0.webp",0,432]},
     {"x":1927,"y":2571,"w":107,"h":55,"off":["lamps-0.webp",120,432]},
     {"x":69,"y":3636,"w":107,"h":55,"off":["lamps-0.webp",360,432]},
-    {"x":1564,"y":1455,"w":107,"h":55,"off":["lamps-0.webp",480,432],"system":"ANTI-ICE","label":"Left side window OVERHEAT"},
+    {"x":1564,"y":1455,"w":107,"h":55,"off":["lamps-0.webp",480,432]},
     {"x":1564,"y":1513,"w":107,"h":55,"off":["lamps-0.webp",600,432]},
     {"x":1580,"y":2915,"w":107,"h":55,"off":["lamps-0.webp",720,432]},
     {"x":2183,"y":3137,"w":107,"h":55,"off":["lamps-0.webp",840,432]},
-    {"x":82,"y":3219,"w":107,"h":55,"off":["lamps-1.webp",120,0],"system":"FUEL","label":"Left FILTER BYPASS"},
+    {"x":82,"y":3219,"w":107,"h":55,"off":["lamps-1.webp",120,0]},
     {"x":772,"y":901,"w":107,"h":55,"off":["lamps-1.webp",240,0]},
     {"x":201,"y":1746,"w":107,"h":55,"off":["lamps-1.webp",360,0]},
-    {"x":377,"y":1952,"w":107,"h":55,"off":["lamps-1.webp",480,0],"system":"FLT CONT","label":"FEEL DIFF PRESS"},
+    {"x":377,"y":1952,"w":107,"h":55,"off":["lamps-1.webp",480,0]},
     {"x":1564,"y":1762,"w":107,"h":55,"off":["lamps-1.webp",600,0]},
     {"x":1924,"y":1762,"w":107,"h":55,"off":["lamps-1.webp",720,0]},
     {"x":698,"y":2042,"w":107,"h":55,"off":["lamps-1.webp",840,0]},
     {"x":806,"y":2042,"w":107,"h":55,"off":["lamps-1.webp",0,72]},
     {"x":688,"y":2611,"w":107,"h":55,"off":["lamps-1.webp",120,72]},
-    {"x":865,"y":2556,"w":107,"h":55,"off":["lamps-1.webp",240,72],"system":"ELEC","label":"STANDBY PWR OFF"},
+    {"x":865,"y":2556,"w":107,"h":55,"off":["lamps-1.webp",240,72]},
     {"x":1300,"y":2735,"w":107,"h":55,"off":["lamps-1.webp",360,72]},
     {"x":1242,"y":3462,"w":107,"h":55,"off":["lamps-1.webp",480,72]},
     {"x":1300,"y":2369,"w":107,"h":55,"off":["lamps-1.webp",600,72]},
@@ -67,7 +67,7 @@ const lamps = [
     {"x":1244,"y":2507,"w":107,"h":55,"off":["lamps-1.webp",840,72]},
     {"x":1039,"y":2611,"w":107,"h":55,"off":["lamps-1.webp",0,144]},
     {"x":703,"y":3616,"w":107,"h":55,"off":["lamps-1.webp",120,144]},
-    {"x":810,"y":3616,"w":107,"h":55,"off":["lamps-1.webp",240,144],"system":"APU","label":"LOW OIL PRESSURE"},
+    {"x":810,"y":3616,"w":107,"h":55,"off":["lamps-1.webp",240,144]},
     {"x":915,"y":3616,"w":107,"h":55,"off":["lamps-1.webp",360,144]},
     {"x":1020,"y":3616,"w":107,"h":55,"off":["lamps-1.webp",480,144]},
     {"x":914,"y":2042,"w":107,"h":55,"off":["lamps-1.webp",600,144]},
@@ -87,7 +87,7 @@ const lamps = [
     {"x":1564,"y":1872,"w":107,"h":55,"off":["lamps-1.webp",360,288]},
     {"x":1924,"y":1872,"w":107,"h":55,"off":["lamps-1.webp",480,288]},
     {"x":1913,"y":2144,"w":107,"h":55,"off":["lamps-1.webp",600,288]},
-    {"x":2226,"y":2850,"w":107,"h":55,"off":["lamps-1.webp",720,288],"system":"AIR COND","label":"Left WING–BODY OVERHEAT"},
+    {"x":2226,"y":2850,"w":107,"h":55,"off":["lamps-1.webp",720,288]},
     {"x":2475,"y":2845,"w":107,"h":55,"off":["lamps-1.webp",840,288]},
     {"x":1804,"y":2144,"w":107,"h":55,"off":["lamps-1.webp",0,360]},
     {"x":1662,"y":2142,"w":107,"h":55,"off":["lamps-1.webp",120,360]},
@@ -117,11 +117,11 @@ const lamps = [
     {"x":1941,"y":736,"w":107,"h":55,"off":["lamps-2.webp",600,72]},
     {"x":1796,"y":617,"w":107,"h":55,"off":["lamps-2.webp",720,72]},
     {"x":1819,"y":1135,"w":107,"h":55,"off":["lamps-2.webp",840,72]},
-    {"x":2362,"y":723,"w":107,"h":55,"off":["lamps-2.webp",0,144],"system":"OVERHEAD","label":"FLIGHT RECORDER OFF"},
+    {"x":2362,"y":723,"w":107,"h":55,"off":["lamps-2.webp",0,144]},
     {"x":1689,"y":617,"w":107,"h":55,"off":["lamps-2.webp",120,144]},
     {"x":1689,"y":781,"w":91,"h":40,"off":["lamps-2.webp",240,144]},
     {"x":1820,"y":785,"w":91,"h":40,"off":["lamps-2.webp",360,144]},
-    {"x":1689,"y":821,"w":91,"h":40,"off":["lamps-2.webp",480,144],"system":"ENG","label":"EEC 1 ALTN"},
+    {"x":1689,"y":821,"w":91,"h":40,"off":["lamps-2.webp",480,144]},
     {"x":1820,"y":825,"w":91,"h":40,"off":["lamps-2.webp",600,144]},
     {"x":1553,"y":737,"w":107,"h":55,"off":["lamps-2.webp",720,144]},
     {"x":665,"y":901,"w":107,"h":55,"off":["lamps-2.webp",840,144]},
@@ -171,7 +171,101 @@ const lamps = [
 const flightControlsFile = "master-caution-flight-controls.webp";
 const flightControls = [[0, 0, 102, 102, 717, 1073], [105, 0, 102, 102, 998, 1073], [0, 103, 64, 108, 224, 3500], [82, 103, 64, 108, 326, 3500], [164, 103, 64, 108, 86, 3715], [246, 103, 64, 108, 190, 3717], [328, 103, 64, 108, 368, 3713], [410, 103, 64, 108, 475, 3712], [210, 0, 82, 94, 917, 2365], [294, 0, 82, 94, 1044, 2365], [0, 227, 56, 62, 1253, 3171], [59, 227, 56, 62, 1399, 3171], [118, 227, 56, 62, 1480, 4009], [177, 227, 56, 62, 2111, 4009], [236, 227, 56, 62, 2354, 4014], [295, 227, 56, 62, 2445, 4014], [499, 0, 151, 39, 2226, 3282], [499, 42, 151, 41, 2226, 3501], [0, 292, 457, 58, 680, 363], [458, 292, 168, 19, 969, 725]];
 
-const scenarios = lamps.filter(lamp => lamp.system);
+const lampsByPosition = new Map(lamps.map(lamp => [`${lamp.x},${lamp.y}`, lamp]));
+const scenarios = [
+    {"system":"FLT CONT","label":"Flight Control A LOW PRESSURE","lights":[[86,1746]]},
+    {"system":"FLT CONT","label":"Flight Control B LOW PRESSURE","lights":[[201,1746]]},
+    {"system":"FLT CONT","label":"Standby Hydraulics LOW QUANTITY","lights":[[407,1487]]},
+    {"system":"FLT CONT","label":"Standby Hydraulics LOW PRESSURE","lights":[[407,1546]]},
+    {"system":"FLT CONT","label":"STBY RUD ON","lights":[[407,1603]]},
+    {"system":"FLT CONT","label":"FEEL DIFF PRESS","lights":[[377,1952]]},
+    {"system":"FLT CONT","label":"SPEED TRIM FAIL","lights":[[377,2007]]},
+    {"system":"FLT CONT","label":"MACH TRIM FAIL","lights":[[377,2062]]},
+    {"system":"FLT CONT","label":"AUTO SLAT FAIL","lights":[[377,2117]]},
+    {"system":"FLT CONT","label":"YAW DAMPER","lights":[[139,2131]]},
+    {"system":"ELEC","label":"DRIVE 1","lights":[[688,2611]]},
+    {"system":"ELEC","label":"DRIVE 2","lights":[[1039,2611]]},
+    {"system":"ELEC","label":"STANDBY PWR OFF","lights":[[865,2556]]},
+    {"system":"ELEC","label":"TRANSFER BUS OFF 1","lights":[[665,3281]]},
+    {"system":"ELEC","label":"TRANSFER BUS OFF 2","lights":[[1060,3281]]},
+    {"system":"ELEC","label":"SOURCE OFF 1","lights":[[665,3336]]},
+    {"system":"ELEC","label":"SOURCE OFF 2","lights":[[1060,3336]]},
+    {"system":"ELEC","label":"BAT DISCHARGE","lights":[[698,2042]]},
+    {"system":"ELEC","label":"TR UNIT","lights":[[806,2042]]},
+    {"system":"ELEC","label":"ELEC","lights":[[914,2042]]},
+    {"system":"IRS","label":"Left IRS FAULT","lights":[[665,956]]},
+    {"system":"IRS","label":"Right IRS FAULT","lights":[[942,956]]},
+    {"system":"IRS","label":"Left IRS ON DC","lights":[[772,901]]},
+    {"system":"IRS","label":"Right IRS ON DC","lights":[[1053,901]]},
+    {"system":"IRS","label":"Left IRS DC FAIL","lights":[[772,956]]},
+    {"system":"IRS","label":"Right IRS DC FAIL","lights":[[1052,956]]},
+    {"system":"IRS","label":"GPS","lights":[[689,816]]},
+    {"system":"APU","label":"APU LOW OIL PRESSURE","lights":[[810,3616]]},
+    {"system":"APU","label":"APU FAULT","lights":[[915,3616]]},
+    {"system":"APU","label":"APU OVERSPEED","lights":[[1020,3616]]},
+    {"system":"FUEL","label":"Left FILTER BYPASS","lights":[[82,3219]]},
+    {"system":"FUEL","label":"Right FILTER BYPASS","lights":[[439,3219]]},
+    {"system":"FUEL","label":"Tank 1 AFT LOW PRESSURE","lights":[[69,3636]]},
+    {"system":"FUEL","label":"Tank 1 FWD LOW PRESSURE","lights":[[179,3636]]},
+    {"system":"FUEL","label":"Tank 2 FWD LOW PRESSURE","lights":[[343,3636]]},
+    {"system":"FUEL","label":"Tank 2 AFT LOW PRESSURE","lights":[[453,3636]]},
+    {"system":"FUEL","label":"CTR L and CTR R LOW PRESSURE","lights":[[201,3422],[311,3422]]},
+    {"system":"ANTI-ICE","label":"Left side window OVERHEAT","lights":[[1564,1455]]},
+    {"system":"ANTI-ICE","label":"Left forward window OVERHEAT","lights":[[1674,1455]]},
+    {"system":"ANTI-ICE","label":"Right forward window OVERHEAT","lights":[[1812,1455]]},
+    {"system":"ANTI-ICE","label":"Right side window OVERHEAT","lights":[[1924,1455]]},
+    {"system":"ANTI-ICE","label":"CAPT PITOT","lights":[[1564,1762]]},
+    {"system":"ANTI-ICE","label":"F/O PITOT","lights":[[1924,1762]]},
+    {"system":"ANTI-ICE","label":"L ELEV PITOT","lights":[[1564,1817]]},
+    {"system":"ANTI-ICE","label":"R ELEV PITOT","lights":[[1924,1817]]},
+    {"system":"ANTI-ICE","label":"L ALPHA VANE","lights":[[1564,1872]]},
+    {"system":"ANTI-ICE","label":"R ALPHA VANE","lights":[[1924,1872]]},
+    {"system":"ANTI-ICE","label":"TEMP PROBE","lights":[[1564,1927]]},
+    {"system":"ANTI-ICE","label":"AUX PITOT","lights":[[1924,1927]]},
+    {"system":"ENG","label":"EEC 1 ALTN","lights":[[1689,821]]},
+    {"system":"ENG","label":"EEC 2 ALTN","lights":[[1820,825]]},
+    {"system":"ENG","label":"ENGINE CONTROL 1","lights":[[1552,792]]},
+    {"system":"ENG","label":"ENGINE CONTROL 2","lights":[[1941,790]]},
+    {"system":"HYD","label":"ENG 1 pump LOW PRESSURE","lights":[[1555,2574]]},
+    {"system":"HYD","label":"ELEC 2 pump LOW PRESSURE","lights":[[1664,2574]]},
+    {"system":"HYD","label":"ELEC 1 pump LOW PRESSURE","lights":[[1818,2574]]},
+    {"system":"HYD","label":"ENG 2 pump LOW PRESSURE","lights":[[1927,2571]]},
+    {"system":"HYD","label":"ELEC 2 pump OVERHEAT","lights":[[1662,2516]]},
+    {"system":"HYD","label":"ELEC 1 pump OVERHEAT","lights":[[1818,2515]]},
+    {"system":"OVERHEAD","label":"ELT","lights":[[80,766]]},
+    {"system":"OVERHEAD","label":"LAVATORY SMOKE","lights":[[1300,2369]]},
+    {"system":"OVERHEAD","label":"EQUIP COOLING SUPPLY OFF","lights":[[1244,2507]]},
+    {"system":"OVERHEAD","label":"EQUIP COOLING EXHAUST OFF","lights":[[1357,2507]]},
+    {"system":"OVERHEAD","label":"FLIGHT RECORDER OFF","lights":[[2362,723]]},
+    {"system":"OVERHEAD","label":"PASS OXY ON","lights":[[1819,1135]]},
+    {"system":"OVERHEAD","label":"EMER EXIT LIGHTS NOT ARMED","lights":[]},
+    {"system":"DOORS","label":"FWD ENTRY","lights":[[1685,2805]]},
+    {"system":"DOORS","label":"AFT ENTRY","lights":[[1685,2970]]},
+    {"system":"DOORS","label":"FWD SERVICE","lights":[[1794,2805]]},
+    {"system":"DOORS","label":"AFT SERVICE","lights":[[1794,2970]]},
+    {"system":"DOORS","label":"FWD CARGO","lights":[[1903,2860]]},
+    {"system":"DOORS","label":"AFT CARGO","lights":[[1903,2915]]},
+    {"system":"DOORS","label":"EQUIP","lights":[[1580,2915]]},
+    {"system":"DOORS","label":"LEFT FWD OVERWING","lights":[[1687,2860]]},
+    {"system":"DOORS","label":"LEFT AFT OVERWING","lights":[[1687,2915]]},
+    {"system":"DOORS","label":"RIGHT FWD OVERWING","lights":[[1794,2860]]},
+    {"system":"DOORS","label":"RIGHT AFT OVERWING","lights":[[1794,2915]]},
+    {"system":"AIR COND","label":"CONT CAB ZONE TEMP","lights":[[2187,1967]]},
+    {"system":"AIR COND","label":"FWD CAB ZONE TEMP","lights":[[2360,1967]]},
+    {"system":"AIR COND","label":"AFT CAB ZONE TEMP","lights":[[2533,1967]]},
+    {"system":"AIR COND","label":"Left PACK","lights":[[2226,2795]]},
+    {"system":"AIR COND","label":"Right PACK","lights":[[2475,2790]]},
+    {"system":"AIR COND","label":"Left WING–BODY OVERHEAT","lights":[[2226,2850]]},
+    {"system":"AIR COND","label":"Right WING–BODY OVERHEAT","lights":[[2475,2845]]},
+    {"system":"AIR COND","label":"Left BLEED TRIP OFF","lights":[[2226,2905]]},
+    {"system":"AIR COND","label":"Right BLEED TRIP OFF","lights":[[2475,2900]]},
+    {"system":"AIR COND","label":"DUAL BLEED","lights":[[2181,2262]]},
+    {"system":"AIR COND","label":"AUTO FAIL","lights":[[2183,3137]]},
+    {"system":"AIR COND","label":"OFF SCHED DESCENT","lights":[[2290,3137]]}
+].map(scenario => ({
+    ...scenario,
+    lights: scenario.lights.map(position => lampsByPosition.get(position.join(",")))
+}));
 const panel = document.querySelector("#panel");
 const context = panel.getContext("2d");
 const start = document.querySelector("#advance");
@@ -202,9 +296,9 @@ function paintBlank() {
 }
 
 function render() {
-    const lamp = round[index];
+    const scenario = round[index];
     context.drawImage(blank, 0, 0);
-    if (lamp) {
+    for (const lamp of scenario?.lights ?? []) {
         context.save();
         context.beginPath();
         context.rect(lamp.x, lamp.y, lamp.w, lamp.h);
@@ -214,15 +308,26 @@ function render() {
         }
         context.restore();
     }
-    panel.setAttribute("aria-label", lamp ? `737 overhead panel. Illuminated: ${lamp.label}` : "737 overhead panel");
+    if (scenario?.lights.length === 0) {
+        // The narrow NOT ARMED window has no lit patch in the original atlas.
+        context.save();
+        context.fillStyle = "#ffbb45";
+        context.font = "bold 14px sans-serif";
+        context.textAlign = "center";
+        for (const [x, y, label] of [[1257, 3009, "NOT"], [1277, 2993, "ARMED"]]) {
+            [...label].forEach((letter, row) => context.fillText(letter, x, y + row * 15));
+        }
+        context.restore();
+    }
+    panel.setAttribute("aria-label", scenario ? `737 overhead panel. Illuminated: ${scenario.label}` : "737 overhead panel");
     for (const button of cautions) {
-        button.disabled = !lamp;
+        button.disabled = !scenario;
         button.classList.toggle("is-lit", cautionActive);
         button.setAttribute("aria-label", `Master Caution, ${cautionActive ? "illuminated" : "off"}. Push to reset.`);
     }
-    for (const button of recalls) button.disabled = !lamp;
+    for (const button of recalls) button.disabled = !scenario;
     for (const indicator of annunciators) {
-        indicator.classList.toggle("is-lit", cautionActive && indicator.textContent === lamp?.system);
+        indicator.classList.toggle("is-lit", cautionActive && indicator.textContent === scenario?.system);
     }
 }
 
