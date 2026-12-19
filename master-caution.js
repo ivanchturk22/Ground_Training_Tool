@@ -169,13 +169,14 @@ const lamps = [
 
 // Source rectangles in the flight controls atlas and destinations on the overhead.
 const flightControlsFile = "master-caution-flight-controls.webp";
-const flightControls = [[0, 0, 102, 102, 717, 1073], [105, 0, 102, 102, 998, 1073], [0, 103, 64, 108, 224, 3500], [82, 103, 64, 108, 326, 3500], [164, 103, 64, 108, 86, 3715], [246, 103, 64, 108, 190, 3717], [328, 103, 64, 108, 368, 3713], [410, 103, 64, 108, 475, 3712], [210, 0, 82, 94, 917, 2365], [294, 0, 82, 94, 1044, 2365], [0, 227, 56, 62, 1253, 3171], [59, 227, 56, 62, 1399, 3171], [118, 227, 56, 62, 1480, 4009], [177, 227, 56, 62, 2111, 4009], [236, 227, 56, 62, 2354, 4014], [295, 227, 56, 62, 2445, 4014], [499, 0, 151, 39, 2226, 3282], [499, 42, 151, 41, 2226, 3501], [0, 292, 457, 58, 680, 363]];
+const flightControls = [[0, 0, 102, 102, 717, 1073], [105, 0, 102, 102, 998, 1073], [0, 103, 64, 108, 224, 3500], [82, 103, 64, 108, 326, 3500], [164, 103, 64, 108, 86, 3715], [246, 103, 64, 108, 190, 3717], [328, 103, 64, 108, 368, 3713], [410, 103, 64, 108, 475, 3712], [210, 0, 82, 94, 917, 2365], [294, 0, 82, 94, 1044, 2365], [0, 227, 56, 62, 1253, 3171], [59, 227, 56, 62, 1399, 3171], [118, 227, 56, 62, 1480, 4009], [177, 227, 56, 62, 2111, 4009], [236, 227, 56, 62, 2354, 4014], [295, 227, 56, 62, 2445, 4014], [499, 0, 151, 39, 2226, 3282], [499, 42, 151, 41, 2226, 3501], [0, 292, 457, 58, 680, 363], [458, 292, 168, 19, 969, 725]];
 
 const scenarios = lamps.filter(lamp => lamp.system);
 const panel = document.querySelector("#panel");
 const context = panel.getContext("2d");
 const start = document.querySelector("#advance");
 const status = document.querySelector("#status");
+const resetHint = document.querySelector("#reset-hint");
 const cautions = document.querySelectorAll(".caution");
 const recalls = document.querySelectorAll(".recall");
 const annunciators = document.querySelectorAll(".legend span");
@@ -226,6 +227,10 @@ function render() {
 }
 
 function nextScenario() {
+    if (cautionActive) {
+        resetHint.textContent = "After identifying the alert, reset MASTER CAUTION to re-arm the system for the next alert.";
+        return;
+    }
     if (index === round.length - 1) {
         round = [...scenarios];
         for (let i = round.length - 1; i > 0; i--) {
@@ -244,6 +249,7 @@ function nextScenario() {
 start.addEventListener("click", nextScenario);
 for (const button of cautions) button.addEventListener("click", () => {
     cautionActive = false;
+    resetHint.textContent = "";
     render();
 });
 for (const button of recalls) button.addEventListener("click", () => {
@@ -251,7 +257,7 @@ for (const button of recalls) button.addEventListener("click", () => {
     render();
 });
 document.querySelector("#zoom").addEventListener("change", event => {
-    panel.style.setProperty("--zoom", event.target.value);
+    panel.parentElement.dataset.view = event.target.value;
 });
 
 try {
