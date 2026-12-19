@@ -68,6 +68,15 @@ begin
     elsif p_action = 'read' then
         select * into room from gtt_private.master_caution_rooms
         where id = p_room and expires_at > now();
+    elsif p_action in ('reset', 'recall') then
+        -- An invite permits changing the active flag for the current revision only.
+        update gtt_private.master_caution_rooms
+        set state = pg_catalog.jsonb_set(state, '{active}', pg_catalog.to_jsonb(p_action = 'recall')),
+            revision = revision + 1
+        where id = p_room and expires_at > now()
+            and revision = p_revision
+            and (state->>'index')::integer >= 0
+        returning * into room;
     elsif p_action = 'write' then
         update gtt_private.master_caution_rooms
         set state = p_state, revision = revision + 1

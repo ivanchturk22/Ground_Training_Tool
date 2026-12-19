@@ -334,11 +334,11 @@ function render() {
     start.disabled = guest || busy || (roomId && !room);
     createRoom.disabled = busy || Boolean(room) || Boolean(roomId);
     for (const button of cautions) {
-        button.disabled = !scenario || guest || busy || (roomId && !room);
+        button.disabled = !scenario || busy || (roomId && !room);
         button.classList.toggle("is-lit", cautionActive);
         button.setAttribute("aria-label", `Master Caution, ${cautionActive ? "illuminated" : "off"}. Push to reset.`);
     }
-    for (const button of recalls) button.disabled = !scenario || guest || busy || (roomId && !room);
+    for (const button of recalls) button.disabled = !scenario || busy || (roomId && !room);
     for (const indicator of annunciators) {
         indicator.classList.toggle("is-lit", cautionActive && indicator.textContent === scenario?.system);
     }
@@ -381,8 +381,8 @@ function applyState(state) {
     render();
 }
 
-async function changeScenario(change) {
-    if (guest || busy || (roomId && !room)) return;
+async function changeScenario(change, action) {
+    if ((guest && !action) || busy || (roomId && !room)) return;
     const before = snapshot();
     if (!change()) return;
     if (!room) {
@@ -393,10 +393,12 @@ async function changeScenario(change) {
     render();
     let state = before;
     try {
-        const updated = await roomRequest("write", { ...room, state: snapshot() });
+        const updated = guest
+            ? await roomRequest(action, { id: room.id, revision: room.revision })
+            : await roomRequest("write", { ...room, state: snapshot() });
         room.revision = updated.revision;
         state = updated.state;
-        roomStatus.textContent = "Hosting a shared session.";
+        roomStatus.textContent = guest ? "Joined shared session." : "Hosting a shared session.";
     } catch {
         roomStatus.textContent = "Could not send the change. Try again.";
         try {
@@ -417,12 +419,12 @@ for (const button of cautions) button.addEventListener("click", () => changeScen
     if (!cautionActive) return false;
     cautionActive = false;
     return true;
-}));
+}, "reset"));
 for (const button of recalls) button.addEventListener("click", () => changeScenario(() => {
     if (cautionActive) return false;
     cautionActive = true;
     return true;
-}));
+}, "recall"));
 
 function showRoom() {
     createRoom.hidden = true;
@@ -446,6 +448,7 @@ createRoom.addEventListener("click", async () => {
         history.replaceState(null, "", inviteLink(room.id));
         showRoom();
         roomStatus.textContent = "Hosting a shared session.";
+        setTimeout(readRoom, 1500);
     } catch {
         roomStatus.textContent = "Could not create a session. Try again later.";
     } finally {
@@ -465,7 +468,15 @@ copyInvite.addEventListener("click", async () => {
 
 async function readRoom() {
     try {
-        const current = await roomRequest("read", { id: roomId });
+        if (busy) {
+            setTimeout(readRoom, 1500);
+            return;
+        }
+        const current = await roomRequest("read", { id: room?.id ?? roomId });
+        if (busy || (room && current.revision < room.revision)) {
+            setTimeout(readRoom, 1500);
+            return;
+        }
         const changed = room?.revision !== current.revision;
         if (!room) {
             room = { id: roomId, key: savedHostKey(roomId), revision: current.revision };
@@ -473,7 +484,7 @@ async function readRoom() {
         }
         if (changed) applyState(current.state);
         room.revision = current.revision;
-        roomStatus.textContent = guest ? "Watching a shared session." : "Hosting a shared session.";
+        roomStatus.textContent = guest ? "Joined shared session." : "Hosting a shared session.";
     } catch (error) {
         soloLink.hidden = false;
         roomStatus.textContent = error.message === "unavailable"
@@ -482,7 +493,7 @@ async function readRoom() {
         setTimeout(readRoom, 3000);
         return;
     }
-    if (guest) setTimeout(readRoom, 1500);
+    setTimeout(readRoom, 1500);
 }
 document.querySelector("#zoom").addEventListener("change", event => {
     panel.parentElement.dataset.view = event.target.value;
